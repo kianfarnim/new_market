@@ -1,0 +1,5 @@
+{
+  "name": "Aluminium Terminal & ALX Gateway",
+  "description": "Real-time aluminium market intelligence terminal and multi-source data gateway with WebSocket streaming, quality control, alerts, and historical analytics.",
+  "requestFramePermissions": []
+}

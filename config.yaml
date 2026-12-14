@@ -1,0 +1,289 @@
+# ALX Gateway v2 — configuration
+# Secrets can be supplied as environment variables instead of this file:
+#   ALX_NAVASAN_KEY, ALX_<NAME> (usable as {name} placeholders in http endpoint URLs)
+log_level: INFO
+
+server:
+  host: 127.0.0.1          # keep on localhost: Bloomberg Desktop API data must not be redistributed
+  port: 8765
+  token: ""                # optional shared token (dashboard: CONN tab → توکن; REST: header X-ALX-Token)
+  flush_ms: 250            # tick coalescing interval for WebSocket broadcast
+  cors_origins: ["*"]      # a dashboard opened from file:// sends Origin "null"
+
+storage:
+  sqlite: alx.db
+  tick_retention_days: 30
+
+quality:
+  max_future_seconds: 600
+  default_jump_pct: 8      # per-instrument 'jump' below overrides; a jump is quarantined until a consistent tick confirms it
+
+adapters:
+  bloomberg:
+    enabled: true          # needs: Terminal running & logged in (Desktop API) or B-PIPE host/port + auth_options
+    host: localhost
+    port: 8194
+    # auth_options: "AuthenticationMode=APPLICATION_ONLY;ApplicationAuthenticationType=APPNAME_AND_KEY;ApplicationName=..."
+    ref_poll_seconds: 300  # reference-data poll for daily series (stocks, indices) and the LME monthly chain
+    history_days: 400      # HistoricalDataRequest PX_LAST backfill at start-up
+    curve: true
+    curve_months: 27       # LA<MC><YY> Comdty chain (LME trading-symbols guide)
+  westmetall:
+    enabled: true          # public LME cash-settlement / 3-month / stock table; be polite (≥ 15 min)
+    interval_seconds: 1800
+  metalcharts:
+    enabled: true          # MetalCharts live LME Aluminium (ALI -> LME_3M); key via ALX_METALCHARTS_KEY
+    api_key: ""
+    interval_seconds: 360
+    url: https://api.metalcharts.org/v1/prices
+    map:
+      ALI: LME_3M
+  shfe:
+    enabled: true          # Sina Finance SHFE AL0/AO0 futures + Eastmoney AO_WARRANT (keyless)
+    interval_seconds: 60
+  ecb:
+    enabled: true          # ECB reference rates via api.frankfurter.dev (keyless)
+    interval_seconds: 1800
+    history_days: 400
+  treasury:
+    enabled: true          # Official US Dept. of Treasury daily 10Y yield curve CSV (keyless)
+    interval_seconds: 3600
+  bdi:
+    enabled: true          # Baltic Dry Index (.BADI) via CNBC public quote feed (keyless)
+    interval_seconds: 1800
+  fedrate:
+    enabled: true          # NY Fed EFFR (fallback FRED DFF) → US_FFR (keyless); used for LME carry & trader finance cost
+    interval_seconds: 21600
+    history_days: 400
+  tgju:
+    enabled: true          # TGJU Iranian FX (IRR_FREE & IRR_CEX in Toman IRT, keyless)
+    interval_seconds: 600
+    scale: 0.1
+    map:
+      price_dollar_rl: IRR_FREE
+      ice_transfer_usd_sell: IRR_CEX
+  navasan:
+    enabled: false         # Iranian rial rates — get a key from navasan.tech; free tier ≈120 calls/month → keep ≥ 6 h
+    api_key: ""
+    interval_seconds: 21600
+    url: http://api.navasan.tech/latest/
+    map:                   # navasan item → instrument id (check item names in your Navasan plan)
+      usd_sell: IRR_FREE
+  yahoo:
+    enabled: true          # keyless public Yahoo Finance chart feed (delayed) + 1y daily history
+    interval_seconds: 180
+    scale:
+      MWP: 100             # COMEX AUP=F quotes in USD/lb -> convert to USc/lb
+    symbols:
+      DXY: DX-Y.NYB
+      BRENT: BZ=F
+      EURUSD: EURUSD=X
+      USDCNY: CNY=X
+      UST10: ^TNX
+      MWP: AUP=F
+      EUA: CO2.L
+      EQ_AA: AA
+      EQ_CENX: CENX
+      EQ_NHY: NHY.OL
+      EQ_RUSAL: 0486.HK
+      EQ_CHALCO: 2600.HK
+      EQ_HONGQ: 1378.HK
+      EQ_S32: S32.AX
+  http:
+    enabled: false
+    endpoints: []
+    # - name: mydxy
+    #   url: "https://example.com/api/quote?symbol=DXY&key={mykey}"   # {mykey} ← env ALX_MYKEY
+    #   interval_seconds: 300
+    #   map: [{id: DXY, path: data.0.close, scale: 1, cad: rt}]
+  csv:
+    enabled: true          # drop CSV/XLSX files here: plant data, broker sheets, Bloomberg Excel (BDH) exports
+    folder: drop
+    scan_seconds: 10
+  rss:
+    enabled: true
+    interval_seconds: 600
+    include_keywords: [alumin, bauxite, LME, SHFE, smelter, Baltic, آلومینیوم, آلومینا, بوکسیت]
+    feeds:
+      - {name: "Google News · LME aluminium", url: "https://news.google.com/rss/search?q=LME+aluminium&hl=en-US&gl=US&ceid=US:en"}
+      - {name: "Google News · alumina China", url: "https://news.google.com/rss/search?q=alumina+China+price&hl=en-US&gl=US&ceid=US:en"}
+      - {name: "Google News · bauxite & freight", url: "https://news.google.com/rss/search?q=bauxite+OR+alumina+OR+%22Baltic+Dry%22&hl=en-US&gl=US&ceid=US:en"}
+      - {name: "Google News · آلومینیوم", url: "https://news.google.com/rss/search?q=%D8%A2%D9%84%D9%88%D9%85%DB%8C%D9%86%DB%8C%D9%88%D9%85&hl=fa&gl=IR&ceid=IR:fa"}
+      - {name: "Mining.com", url: "https://www.mining.com/feed/"}
+  simulator:
+    enabled: false         # random walk for testing the pipeline — never enable in production
+
+alerts:                    # server-side rules keep running when no dashboard is open
+  cooldown_minutes: 30
+  webhooks: []             # e.g. Teams/Slack/Mattermost incoming-webhook URLs (POST {"text": ...})
+  telegram: {}             # {bot_token: "...", chat_id: "..."}
+  rules:
+    - {id: LME_3M, op: "<", x: 2750, msg: "SL-26 زرد"}
+    - {id: LME_STOCK, op: "<", x: 200000, msg: "SL-09 تنگی شدید"}
+
+# Instrument catalog — ids must match the dashboard. bbg_mode: sub = real-time subscription, ref = reference-data poll.
+# 'verified: true' = symbol confirmed by the LME trading-symbols guide; all others must be checked on the Terminal (SECF / FLDS).
+instruments:
+  - {id: LME_3M, unit: "USD/t", freq: rt, jump: 6, bbg: "LMAHDS03 Comdty", bbg_mode: sub, verified: true}   # LME آلومینیوم ۳ماهه
+  - {id: LME_CASH, unit: "USD/t", freq: rt, jump: 8, bbg: "LMAHDY Comdty", bbg_mode: sub, verified: true}   # LME نقدی (Cash)
+  - {id: LME_15M, unit: "USD/t", freq: rt, jump: 6, bbg: "LMAHDS15 Comdty", bbg_mode: sub, verified: true}   # LME ۱۵ماهه
+  - {id: LME_DEC27, unit: "USD/t", freq: rt, jump: 6, bbg: "LAZ27 Comdty", bbg_mode: sub, verified: true}   # LME دسامبر ۲۰۲۷
+  - {id: LME_STOCK, unit: "t", freq: d, jump: 15, bbg: "NLSCA Index", bbg_mode: ref, verified: false}   # موجودی کل LME
+  - {id: LME_CANCEL, unit: "t", freq: d, jump: 60, bbg: "NLFCA Index", bbg_mode: ref, verified: false}   # وارانت ابطال‌شده LME
+  - {id: SHFE_AL, unit: "CNY/t", freq: rt, jump: 6, bbg: "AA1 Comdty", bbg_mode: sub, verified: false}   # SHFE آلومینیوم (اصلی)
+  - {id: SHFE_AO, unit: "CNY/t", freq: rt, jump: 8, bbg: "AOA1 Comdty", bbg_mode: sub, verified: false}   # SHFE آلومینا (اصلی)
+  - {id: CN_SPOT, unit: "CNY/t", freq: d, jump: 6}   # نقدی شمش A00 چین
+  - {id: SMM_AO, unit: "CNY/t", freq: d, jump: 8}   # شاخص آلومینای SMM
+  - {id: AO_BASIS, unit: "CNY/t", freq: d, jump: 400}   # مبنای آلومینا (اسپات−آتی)
+  - {id: AO_WARRANT, unit: "t", freq: d, jump: 40}   # وارانت آلومینای SHFE
+  - {id: CN_AO_STOCK, unit: "Mt", freq: w, jump: 20}   # موجودی کل آلومینای چین
+  - {id: SHFE_STOCK, unit: "t", freq: w, jump: 40}   # موجودی آلومینیوم SHFE
+  - {id: CN_PREM, unit: "CNY/t", freq: d, jump: 300}   # پریمیوم اسپات چین مرکزی
+  - {id: WA_FOB, unit: "USD/t", freq: d, jump: 10}   # آلومینا FOB غرب استرالیا
+  - {id: AUS_FRT, unit: "USD/t", freq: w, jump: 30}   # کرایه آلومینا استرالیا–چین
+  - {id: BAUX_CIF, unit: "USD/t", freq: w, jump: 15}   # بوکسیت CIF واردات چین
+  - {id: BAUX_FOB, unit: "USD/dmt", freq: w, jump: 15}   # بوکسیت FOB گینه
+  - {id: GUINEA_SHIP, unit: "Mt/w", freq: w, jump: 50}   # حمل هفتگی بوکسیت گینه
+  - {id: ANODE_TENDER, unit: "CNY/t", freq: m, jump: 20}   # تندر آند پخته شاندونگ
+  - {id: BDI, unit: "pt", freq: d, jump: 25, bbg: "BDIY Index", bbg_mode: ref, verified: false}   # شاخص بالتیک (BDI)
+  - {id: ROT_DP, unit: "USD/t", freq: w, jump: 25}   # پریمیوم روتردام DP
+  - {id: ROT_DUP, unit: "USD/t", freq: w, jump: 25}   # پریمیوم روتردام DUP
+  - {id: MWP, unit: "USc/lb", freq: d, jump: 15}   # پریمیوم میدوست آمریکا
+  - {id: MJP, unit: "USD/t", freq: q, jump: 40}   # پریمیوم ژاپن (MJP فصلی)
+  - {id: USDCNY, unit: "CNY", freq: rt, jump: 3, bbg: "USDCNY Curncy", bbg_mode: sub, verified: false}   # دلار/یوان
+  - {id: DXY, unit: "idx", freq: rt, jump: 3, bbg: "DXY Curncy", bbg_mode: sub, verified: false}   # شاخص دلار DXY
+  - {id: EURUSD, unit: "USD", freq: rt, jump: 3, bbg: "EURUSD Curncy", bbg_mode: sub, verified: false}   # یورو/دلار
+  - {id: BRENT, unit: "USD/bbl", freq: rt, jump: 10, bbg: "CO1 Comdty", bbg_mode: sub, verified: false}   # نفت برنت (ماه اول)
+  - {id: UST10, unit: "%", freq: rt, jump: 15, bbg: "USGG10YR Index", bbg_mode: sub, verified: false}   # بازده خزانه ۱۰ساله آمریکا
+  - {id: US_FFR, unit: "%", freq: d, jump: 20}   # نرخ بهره مؤثر فدرال رزرو آمریکا (FRED DFF)
+  - {id: EUA, unit: "EUR/t", freq: rt, jump: 12, bbg: "MO1 Comdty", bbg_mode: sub, verified: false}   # کربن اروپا EUA
+  - {id: IRR_FREE, unit: "IRT", freq: d, jump: 12}   # دلار بازار آزاد
+  - {id: IRR_CEX, unit: "IRT", freq: d, jump: 12}   # حواله مرکز مبادله
+  - {id: IME_AL, unit: "IRT/kg", freq: w, jump: 15}   # شمش بورس کالای ایران
+  - {id: EQ_AA, unit: "USD", freq: rt, jump: 20, bbg: "AA US Equity", bbg_mode: sub, verified: false}   # Alcoa
+  - {id: EQ_CENX, unit: "USD", freq: rt, jump: 25, bbg: "CENX US Equity", bbg_mode: sub, verified: false}   # Century Aluminum
+  - {id: EQ_NHY, unit: "NOK", freq: rt, jump: 20, bbg: "NHY NO Equity", bbg_mode: sub, verified: false}   # Norsk Hydro
+  - {id: EQ_RUSAL, unit: "HKD", freq: rt, jump: 25, bbg: "486 HK Equity", bbg_mode: sub, verified: false}   # Rusal
+  - {id: EQ_CHALCO, unit: "HKD", freq: rt, jump: 25, bbg: "2600 HK Equity", bbg_mode: sub, verified: false}   # Chalco
+  - {id: EQ_HONGQ, unit: "HKD", freq: rt, jump: 25, bbg: "1378 HK Equity", bbg_mode: sub, verified: false}   # China Hongqiao
+  - {id: EQ_S32, unit: "AUD", freq: rt, jump: 25, bbg: "S32 AU Equity", bbg_mode: sub, verified: false}   # South32
+  # ---- Insight Engine data-gap series (fed via drop/ CSV, http adapter or manual entry; no automatic source yet)
+  - {id: YANGSHAN_PREM, unit: "USD/t", freq: w, jump: 40}   # پریمیوم یانگشان (CIF/ER) — SMM/Platts (مجوز)
+  - {id: CN_POWER, unit: "CNY/kWh", freq: m, jump: 25}   # قیمت برق صنعتی ذوب چین (میانگین وزنی)
+  - {id: CAUSTIC_SODA, unit: "CNY/t", freq: w, jump: 20}   # سود سوزآور ۳۲٪/۵۰٪ (پایهٔ ۱۰۰٪)
+  - {id: CN_AL_SOCIAL, unit: "kt", freq: w, jump: 25}   # موجودی اجتماعی آلومینیوم چین
+  - {id: CN_AO_CAP, unit: "Mt/y", freq: m, jump: 10}   # ظرفیت نصب‌شدهٔ آلومینای چین
+  - {id: CN_AO_RUN, unit: "Mt/y", freq: m, jump: 10}   # ظرفیت فعال آلومینای چین
+  - {id: CN_AL_RUN, unit: "Mt/y", freq: m, jump: 10}   # ظرفیت فعال ذوب چین (در برابر سقف)
+  - {id: USDCNY_FIX, unit: "CNY", freq: d, jump: 3}   # نرخ مرکزی PBOC
+  - {id: LME_IV_3M, unit: "%", freq: d, jump: 40}   # نوسان ضمنی اختیار ۳ماهه LME
+  - {id: AO_FOB_CN, unit: "USD/t", freq: d, jump: 10}   # قیمت خرید آلومینا FOB چین به دلار (قرارداد/کارگزار؛ drop/ یا دستی)
+  - {id: COTR_MM_NET, unit: "lots", freq: w, jump: 200}   # خالص موقعیت صندوق‌ها (LME COTR)
+
+# ============================================================================ ALX Insight Engine
+# P9: every technical/policy coefficient is a parameter with verified_at. verified_at: null → reported as
+# "[فرض/پارامتر] تأییدنشده". Parameters with v: null are NOT guessed: dependent signals become "not computable",
+# except optional add-on costs (listed in signals.ts optionalParams) which default to 0 and flag the result "partial".
+analysis:
+  enabled: true
+  recompute_seconds: 60
+  windows: {z_short: 60, z_long: 250, pct_days: 250, vol: 20, corr: 90, attribution: 120, granger_maxlag: 5, min_obs: 60, break_short: 20, break_long: 120, break_vol_ratio: 2.0}
+  quality_weights: {LIVE: 1.0, EOD: 1.0, LAST: 1.0, MAN: 0.8, DLY: 0.7, SNAP: 0.4, STALE: 0.3, MIS: 0.2, SIM: 0, NA: 0, DIV_FACTOR: 0.7}
+  freshness_days: {rt: 0.0035, d: 4, w: 10, m: 40, q: 100}   # rt = 5 minutes
+  div_tolerance_pct: {rt: 0.6, d: 1.5}
+  derived_tolerance_days: {default: 1}
+  publication_lag_days: {}          # e.g. {CN_AO_STOCK: 1} → value for date D is only "known" on D+1 (backtests)
+  params:
+    # --- tax & tariffs (China)
+    cn_vat:                  {v: 0.13,  unit: frac,     verified_at: null, note: "VAT چین — فقط برای تبدیل قیمت‌های یوانی (جانشین SHFE_AO، آربیتراژ)؛ روی FOB دلاری اعمال نمی‌شود — [دانش بیرونی — نیاز به تأیید]"}
+    cn_tariff_al_import:     {v: null,  unit: frac,     verified_at: null, note: "تعرفهٔ واردات شمش آلومینیوم چین (اختیاری؛ تعریف‌نشده = ۰ و نتیجه جزئی)"}
+    cn_tariff_ao_import:     {v: null,  unit: frac,     verified_at: null, note: "تعرفهٔ واردات آلومینا"}
+    cn_port_cost_al_cny_t:   {v: null,  unit: CNY/t,    verified_at: null, note: "هزینهٔ بندر/ترخیص شمش"}
+    cn_port_cost_ao_cny_t:   {v: null,  unit: CNY/t,    verified_at: null, note: "هزینهٔ بندر/ترخیص آلومینا"}
+    al_import_freight_usd_t: {v: null,  unit: USD/t,    verified_at: null, note: "حمل شمش به چین (در محاسبهٔ آربیتراژ)"}
+    # --- LME carry
+    carry_days:              {v: 91,    unit: day,      verified_at: null, note: "قرارداد 3M ≈ ۹۱ روز تقویمی (قرارداد بازار)"}
+    lme_storage_usd_t_day:   {v: null,  unit: USD/t/d,  verified_at: null, note: "اجارهٔ انبار LME (اختیاری)"}
+    # --- smelter technical coefficients (defaults from the brief; verify against plant data)
+    smelt_ao_t_per_t:        {v: 1.92,  unit: t/t,      verified_at: null, note: "α: تن آلومینا به ازای هر تن آلومینیوم"}
+    smelt_kwh_per_t:         {v: 13500, unit: kWh/t,    verified_at: null, note: "β: مصرف برق ویژه"}
+    smelt_anode_t_per_t:     {v: 0.45,  unit: t/t,      verified_at: null, note: "γ: مصرف آند خالص"}
+    smelt_other_cny_t:       {v: null,  unit: CNY/t,    verified_at: null, note: "سایر هزینه‌های نقدی ذوب (کار، نگهداری، فلوراید…)"}
+    cn_power_cny_kwh:        {v: null,  unit: CNY/kWh,  verified_at: null, note: "در صورت نبود سری CN_POWER"}
+    # --- refinery
+    refine_baux_t_per_t:     {v: 2.75,  unit: t/t,      verified_at: null, note: "δ: بوکسیت به ازای هر تن آلومینا (بازهٔ ۲٫۵–۳)"}
+    refine_caustic_t_per_t:  {v: null,  unit: t/t,      verified_at: null, note: "مصرف سود سوزآور (پایهٔ ۱۰۰٪)"}
+    refine_energy_cny_t:     {v: null,  unit: CNY/t,    verified_at: null, note: "انرژی پالایش"}
+    refine_other_cny_t:      {v: null,  unit: CNY/t,    verified_at: null}
+    # --- policy (external knowledge)
+    cn_smelter_cap_mt:       {v: 45,    unit: Mt/y,     verified_at: null, note: "سقف ظرفیت ذوب چین — [دانش بیرونی — نیاز به تأیید]"}
+  trader:                     # the trader's contract — fill in; null = unknown (never guessed)
+    sell_ref: LME_CASH
+    sell_qp: M+1_avg          # decision 2026-12-14: average LME Cash of the month after loading
+    # decision 2026-12-14: alumina is bought FOB China, priced in USD (fixed number or broker formula) → no China VAT on the buy price
+    buy_fob:
+      mode: series            # series = AO_FOB_CN (drop/ or manual) · fixed = fixed_usd_t · formula = mult × ref + add_usd_t
+      fixed_usd_t: null       # USD/t alumina, FOB China (mode: fixed)
+      formula: {ref: null, mult: null, add_usd_t: null}   # ref must be USD: WA_FOB, X_AO_EXP_PARITY, LME_3M (=% of LME) …
+    buy_ref: AO_FOB_CN
+    buy_ref_fallback: SHFE_AO # no AO_FOB_CN data → SHFE_AO ÷ (1+VAT) ÷ USDCNY as export-parity PROXY (flagged, basis risk)
+    buy_qp: M_avg
+    tolling_fee_usd_t: null
+    logistics_usd_t_al: null
+    alumina_freight_usd_t: null
+    finance_rate:
+      mode: floating          # floating = US_FFR (EFFR) + finance_spread_pct · fixed = fixed_pct (bank contract)
+      fixed_pct: null         # % per year (mode: fixed)
+    finance_days: null
+    finance_spread_pct: null
+    hedge_cost_usd_t: null
+    volume_t: null
+  horizons:
+    - {h: 5,   label: "۱ هفته"}
+    - {h: 21,  label: "۱ ماه"}
+    - {h: 63,  label: "۳ ماه"}
+    - {h: 126, label: "۶ ماه"}
+    - {h: 252, label: "۱۲ ماه"}
+  forecast_targets: [LME_CASH, LME_3M, SHFE_AL, SHFE_AO, USDCNY, X_C3]
+  fundamental_drivers: {LME_CASH: LME_STOCK, LME_3M: LME_STOCK, SHFE_AO: AO_WARRANT, SHFE_AL: SHFE_STOCK}
+  monte_carlo: {paths: 4000, seed: 20261214}
+  ensemble_prior: {curve: 0.3, stat: 0.5, fundamental: 0.2}
+  confidence_weights: {quality: 0.35, agreement: 0.2, regime: 0.2, skill: 0.25}
+  confidence_cuts: {high: 0.7, medium: 0.45}
+  backtest: {min_train: 120, step: 5, horizons: [5, 21, 63], max_origins: 80}
+  scenario_sigma_bands: {inner: 1.0, outer: 2.0}
+  attribution_factors:
+    LME_3M: [DXY, BRENT, SHFE_AL, EQ_AA]
+    SHFE_AO: [SHFE_AL, AO_WARRANT, USDCNY]
+    X_C3: [LME_STOCK, LME_3M]
+  alerts: {enabled: true, cooldown_minutes: 120}
+  worker: {monte_carlo_paths: 1500, backtest_max_origins: 30, forecast_targets: [LME_CASH, LME_3M, SHFE_AO]}   # sites/ Worker CPU budget
+  causal_prior:               # sign + expected lag (days) + mechanism; validated against data, never assumed true
+    - {from: GUINEA_SHIP, to: BAUX_CIF, sign: "-", lag_days: 10, mechanism: "افت حمل گینه → تنگی بوکسیت دریایی"}
+    - {from: BAUX_CIF, to: SMM_AO, sign: "+", lag_days: 10, mechanism: "هزینهٔ بوکسیت → هزینهٔ پالایش → قیمت آلومینا"}
+    - {from: SHFE_AO, to: SHFE_AL, sign: "+", lag_days: 5, mechanism: "آلومینا ≈ یک‌سوم هزینهٔ ذوب → حاشیهٔ ذوب → عرضه"}
+    - {from: SHFE_AL, to: LME_3M, sign: "+", lag_days: 1, mechanism: "جلسهٔ آسیا پیش از لندن بسته می‌شود"}
+    - {from: DXY, to: LME_3M, sign: "-", lag_days: 1, mechanism: "دلار قوی → کالاهای دلاری ارزان‌تر برای خریدار غیرآمریکایی"}
+    - {from: USDCNY, to: X_SHFE_LME, sign: "?", lag_days: 1, mechanism: "یوان ضعیف → SHFE/LME و پنجرهٔ آربیتراژ"}
+    - {from: USDCNY, to: X_IMP_ARB_UB, sign: "-", lag_days: 1, mechanism: "یوان ضعیف → واردات گران‌تر"}
+    - {from: BRENT, to: LME_3M, sign: "+", lag_days: 2, mechanism: "انرژی → هزینهٔ ذوب‌گران غیرچینی → کف قیمت"}
+    - {from: EUA, to: LME_3M, sign: "+", lag_days: 2, mechanism: "کربن اروپا → هزینهٔ ذوب اروپا"}
+    - {from: LME_STOCK, to: X_C3, sign: "-", lag_days: 3, mechanism: "افت موجودی → تنگی نزدیک → بک‌وارِیشن"}
+    - {from: X_CWR, to: X_C3, sign: "+", lag_days: 3, mechanism: "ابطال وارانت → خروج بار → تنگی Cash"}
+    - {from: AO_WARRANT, to: X_AO_BASIS, sign: "-", lag_days: 3, mechanism: "افت وارانت آلومینا → تنگی فیزیکی → مبنای مثبت"}
+    - {from: AO_WARRANT, to: SHFE_AO, sign: "-", lag_days: 3, mechanism: "موجودی قابل‌تحویل کمتر → فشار صعودی بر آتی"}
+    - {from: LME_3M, to: EQ_AA, sign: "+", lag_days: 1, mechanism: "قیمت فلز → درآمد تولیدکننده"}
+    - {from: EQ_AA, to: LME_3M, sign: "+", lag_days: 2, mechanism: "آزمون پیش‌نگری سهام نسبت به کالا"}
+    - {from: EQ_CHALCO, to: SHFE_AO, sign: "+", lag_days: 2, mechanism: "سهام Chalco پیش‌نگر آلومینا؟"}
+    - {from: EQ_HONGQ, to: SHFE_AL, sign: "+", lag_days: 2, mechanism: "سهام Hongqiao پیش‌نگر حاشیهٔ ذوب؟"}
+    - {from: LME_CASH, to: X_C3, sign: "+", kind: identity, mechanism: "تعریفی"}
+  news_taxonomy:
+    - {id: lme_structure, label: "ساختار بازار LME/اسکوئیز", re: "squeez|backwardation|intervention|lending|warrant|LME stock|inventor|warehouse|spread cap|بک‌واردیشن|انبار", nodes: [X_C3, LME_CASH, LME_STOCK, X_CWR]}
+    - {id: bauxite, label: "عرضهٔ بوکسیت/گینه", re: "bauxite|guinea|بوکسیت|گینه", nodes: [BAUX_CIF, GUINEA_SHIP, SHFE_AO]}
+    - {id: cn_policy, label: "سیاست چین", re: "capacity cap|ceiling|energy (curb|control)|safety inspection|NDRC|MIIT|China (policy|government)|export (tax|rebate)|سقف ظرفیت", nodes: [SHFE_AL, SHFE_AO, X_IMP_ARB_UB]}
+    - {id: capacity, label: "ظرفیت جدید/تعطیلی پالایش و ذوب", re: "refinery|smelter|restart|curtail|shut|new (line|capacity)|commission|Tsingshan|Huafon|Indonesia|brand", nodes: [SHFE_AO, SHFE_AL, LME_3M]}
+    - {id: sanctions, label: "تحریم و تعرفه", re: "sanction|tariff|232|CBAM|Rusal|Russian metal|duty|تحریم|تعرفه", nodes: [LME_3M, MWP, ROT_DUP, EQ_RUSAL]}
+    - {id: macro, label: "تقاضا و کلان", re: "\\bFed\\b|rate (hike|cut)|dollar|demand|PMI|GDP|stimulus|inflation|hawkish|dovish", nodes: [DXY, LME_3M, UST10]}
+    - {id: logistics, label: "لجستیک و حمل", re: "freight|shipping|vessel|Baltic|\\bports?\\b|Red Sea|Hormuz|کرایه|حمل", nodes: [BDI, AUS_FRT]}
+    - {id: alumina, label: "بازار آلومینا", re: "alumina|آلومینا", nodes: [SHFE_AO, AO_WARRANT, WA_FOB]}
+    - {id: premiums, label: "پریمیوم‌های فیزیکی", re: "premium|Midwest|Rotterdam|MJP|Japan", nodes: [MWP, ROT_DP, MJP]}

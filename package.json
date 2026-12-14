@@ -1,0 +1,30 @@
+{
+  "name": "xmarket-gateway",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "esbuild src/recharts-entry.tsx --bundle --outfile=public/recharts-metalcharts.js --minify --format=iife --define:process.env.NODE_ENV='\"production\"' && tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "start": "node server.ts",
+    "test": "node --import tsx --test test/analysis/*.test.ts"
+  },
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "cytoscape": "^3.35.0",
+    "express": "^5.3.0",
+    "js-yaml": "^5.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "ws": "^8.23.1"
+  }
+}
