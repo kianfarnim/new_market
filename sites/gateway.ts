@@ -12,7 +12,7 @@ import {
   ExchangeRateApiAdapter,
   FinancialNewsAdapter,
   MetalChartsAdapter,
-  RssAdapter,
+  fetchRssFeed,
   WestmetallAdapter,
 } from '../src/adapters.ts';
 import { applyEnv } from './shims.ts';
@@ -72,7 +72,14 @@ export function getExchangeRate(): ExchangeRateApiAdapter {
 }
 
 export function getFinancialNews(): FinancialNewsAdapter {
-  if (!newsRef) newsRef = new FinancialNewsAdapter(getHub(), (cfg.adapters?.financialnews || { enabled: true }) as never);
+  if (!newsRef) {
+    newsRef = new FinancialNewsAdapter(getHub(), {
+      ...(cfg.adapters?.financialnews || { enabled: true }),
+      enabled: cfg.adapters?.financialnews?.enabled ?? true,
+      feeds: cfg.adapters?.rss?.feeds || [],
+      include_keywords: cfg.adapters?.rss?.include_keywords || [],
+    } as never);
+  }
   return newsRef;
 }
 
@@ -657,29 +664,37 @@ async function pullRss(): Promise<void> {
   let total = 0;
   let okFeeds = 0;
   let tried = 0;
+  const failed: string[] = [];
   // Walk the feed list from the cursor until two feeds report items; some publishers
   // block datacenter egress, so a single dead feed must not stall the rotation.
   while (feeds.length && tried < Math.min(feeds.length, RSS_BATCH + 3) && okFeeds < RSS_BATCH) {
     const f = feeds[(start + tried) % feeds.length];
     tried++;
     try {
-      const r = await fetch(f.url, { headers: UA, signal: AbortSignal.timeout(15000) });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      let items = RssAdapter.parse(await r.text(), f.name || 'rss');
-      if (include.length > 0) {
-        items = items.filter((n) => include.some((k) => `${n.title || ''} ${n.summary || ''}`.toLowerCase().includes(k)));
-      }
+      // fetchRssFeed retries network errors and 5xx/429 up to 3 times.
+      const items = await fetchRssFeed(f, include);
       if (items.length > 0) {
         await hub.publishNews(items);
         total += items.length;
         okFeeds++;
       }
-    } catch {
-      // ignore feed failure and continue with the next one
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      failed.push(`${f.name || f.url} (${msg})`);
+      // No budget left for more requests in this invocation: keep the cursor and stop.
+      if (msg.includes('subrequest budget exhausted')) {
+        tried -= 1;
+        break;
+      }
     }
   }
   if (feeds.length) s.cursor = (start + tried) % feeds.length;
-  mark('rss', total > 0 ? 'ok' : 'err', `${okFeeds}/${tried} feeds tried · ${total} items`, total);
+  mark(
+    'rss',
+    okFeeds > 0 ? 'ok' : 'err',
+    `${okFeeds}/${tried} feeds ok · ${total} items` + (failed.length ? ` · failed: ${failed.join('; ')}` : ''),
+    total,
+  );
 }
 
 // --------------------------------------------------------------------------- News (Yahoo Finance, optional NewsAPI)
@@ -720,9 +735,10 @@ const SOURCES: SourceDef[] = [
   { name: 'fedrate', ttl: 30 * 60_000, pull: pullFedRate },
   { name: 'cnbc', ttl: 30 * 60_000, pull: pullBdi },
   { name: 'ecb', ttl: 30 * 60_000, pull: pullFrankfurter },
+  // News comes before the bulk quote feeds: its sentiment needs the RSS feeds on a cold start.
+  { name: 'financialnews', ttl: 10 * 60_000, pull: pullNews },
   { name: 'yahoo', ttl: 3 * 60_000, pull: pullYahoo },
   { name: 'rss', ttl: 10 * 60_000, pull: pullRss },
-  { name: 'financialnews', ttl: 10 * 60_000, pull: pullNews },
   { name: 'exchangerate', ttl: 10 * 60_000, pull: pullExchangeRate },
   { name: 'metalcharts', ttl: 6 * 60_000, pull: pullMetalCharts },
 ];
@@ -750,7 +766,11 @@ interface CacheDoc {
 }
 
 const CACHE_URL = 'https://alx.internal/state-v1';
-const BUDGET = 16;
+// Keep the refresh budget well below the Workers 50-subrequest limit: redirects, Cache API
+// operations and the follow-up AI call also count against that limit.
+const BUDGET = 18;
+// Fetch allowance left for the rest of the request after refresh (e.g. the AI upstream call).
+const POST_REFRESH_ALLOWANCE = 10;
 
 // Some deployments deny the default Cache API; D1 is the durable store when bound.
 interface D1Stmt {
@@ -777,7 +797,8 @@ const COST: Record<string, number> = {
   yahoo: YAHOO_BATCH + 1,
   tgju: 4,
   rss: RSS_BATCH + 3,
-  financialnews: 4,
+  // 4 Yahoo queries + 5 Google News / Mining.com feeds (financialnews fetches RSS itself).
+  financialnews: 9,
   exchangerate: 1,
   metalcharts: 1,
 };
@@ -968,12 +989,16 @@ export async function refresh(env: unknown, opts: { force?: boolean } = {}): Pro
     spent += cost;
     picked.push(s);
   }
-  await Promise.allSettled(picked.map((s) => guarded(s.name, opts.force ? 0 : s.ttl, s.pull)));
-
   try {
-    await writeState(env, serializeState());
-  } catch {
-    // ignore
+    await Promise.allSettled(picked.map((s) => guarded(s.name, opts.force ? 0 : s.ttl, s.pull)));
+
+    try {
+      await writeState(env, serializeState());
+    } catch {
+      // ignore
+    }
+  } finally {
+    fetchBudget = POST_REFRESH_ALLOWANCE;
   }
 }
 

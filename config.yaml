@@ -20,7 +20,7 @@ quality:
 
 adapters:
   bloomberg:
-    enabled: true          # needs: Terminal running & logged in (Desktop API) or B-PIPE host/port + auth_options
+    enabled: false         # needs: Terminal running & logged in (Desktop API) or B-PIPE host/port + auth_options; enable only with ALX_HOST=127.0.0.1 (Desktop data must not leave this machine)
     host: localhost
     port: 8194
     # auth_options: "AuthenticationMode=APPLICATION_ONLY;ApplicationAuthenticationType=APPNAME_AND_KEY;ApplicationName=..."

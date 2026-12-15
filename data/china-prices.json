@@ -1,0 +1,799 @@
+{
+  "generatedAt": "2026-12-15T10:48:55.409Z",
+  "method": "Tavily search + Firecrawl search/scrape؛ فقط اعدادی نمایش داده می‌شوند که حداقل دو دامنهٔ مستقل در بازهٔ حداکثر یک روز، با اختلاف حداکثر ۰٫۵٪ تأیید کنند.",
+  "providers": [
+    "Tavily",
+    "Firecrawl"
+  ],
+  "discovery": {
+    "Chalco alumina and aluminium daily quoted price December 15 2026": {
+      "tavily": 5,
+      "firecrawl": 5
+    },
+    "China Hongqiao aluminium ingot price December 15 2026": {
+      "tavily": 5,
+      "firecrawl": 5
+    },
+    "SMM alumina index December 2026 China": {
+      "tavily": 5,
+      "firecrawl": 0
+    },
+    "SMM A00 aluminium ingot price December 15 2026": {
+      "tavily": 5,
+      "firecrawl": 0
+    },
+    "SHFE metals close price December 14 2026": {
+      "tavily": 5,
+      "firecrawl": 0
+    }
+  },
+  "summary": {
+    "verifiedRows": 15,
+    "companiesVerified": 2,
+    "companiesChecked": 35,
+    "unverifiedCompanies": 33,
+    "sourceDomains": 8
+  },
+  "rows": [
+    {
+      "id": "chalco_al_east",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "چالکو (China Aluminum Corporation of China)",
+      "product": "آلومینیوم A00 (AL99.70) — شرق چین (East China)",
+      "productEn": "A00 aluminium ingot (AL99.70) — East China",
+      "scope": "East China",
+      "unit": "CNY/t",
+      "note": "تحویل نقدی؛ لیست روزانهٔ رسمی شرکت چالکو با منبع دوم تطبیق داده شد.",
+      "value": 19950,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) — official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "中国金属资讯网 (i001.com) — Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_al_south",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "چالکو (China Aluminum Corporation of China)",
+      "product": "آلومینیوم A00 (AL99.70) — جنوب چین (South China)",
+      "productEn": "A00 aluminium ingot (AL99.70) — South China",
+      "scope": "South China",
+      "unit": "CNY/t",
+      "note": "تحویل نقدی؛ لیست روزانهٔ رسمی شرکت چالکو با منبع دوم تطبیق داده شد.",
+      "value": 19920,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) — official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 19920,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "中国金属资讯网 (i001.com) — Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 19920,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_al_southwest",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "چالکو (China Aluminum Corporation of China)",
+      "product": "آلومینیوم A00 (AL99.70) — جنوب‌غرب چین (Southwest China)",
+      "productEn": "A00 aluminium ingot (AL99.70) — Southwest China",
+      "scope": "Southwest China",
+      "unit": "CNY/t",
+      "note": "تحویل نقدی؛ لیست روزانهٔ رسمی شرکت چالکو با منبع دوم تطبیق داده شد.",
+      "value": 19920,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) — official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 19920,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "中国金属资讯网 (i001.com) — Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 19920,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_al_central",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "چالکو (China Aluminum Corporation of China)",
+      "product": "آلومینیوم A00 (AL99.70) — مرکز چین / ژونگیوان (Central China)",
+      "productEn": "A00 aluminium ingot (AL99.70) — Central China",
+      "scope": "Central China",
+      "unit": "CNY/t",
+      "note": "تحویل نقدی؛ لیست روزانهٔ رسمی شرکت چالکو با منبع دوم تطبیق داده شد.",
+      "value": 19880,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) — official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 19880,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "中国金属资讯网 (i001.com) — Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 19880,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_ao_shandong",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "چالکو (China Aluminum Corporation of China)",
+      "product": "آلومینای متالورژیکی — شاندونگ",
+      "productEn": "Smelter-grade alumina — Shandong",
+      "scope": "Shandong",
+      "unit": "CNY/t",
+      "note": "قیمت نقدی اعلامی چالکو؛ با تبلیغات/بازنشر مستقل تأیید شد.",
+      "value": 2675,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) — official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 2675,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "中国金属资讯网 (i001.com) — Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 2675,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_ao_henan",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "چالکو (China Aluminum Corporation of China)",
+      "product": "آلومینای متالورژیکی — هنان",
+      "productEn": "Smelter-grade alumina — Henan",
+      "scope": "Henan",
+      "unit": "CNY/t",
+      "note": "قیمت نقدی اعلامی چالکو؛ با تبلیغات/بازنشر مستقل تأیید شد.",
+      "value": 2705,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) — official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 2705,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "中国金属资讯网 (i001.com) — Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 2705,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_ao_shanxi",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "چالکو (China Aluminum Corporation of China)",
+      "product": "آلومینای متالورژیکی — شانشی",
+      "productEn": "Smelter-grade alumina — Shanxi",
+      "scope": "Shanxi",
+      "unit": "CNY/t",
+      "note": "قیمت نقدی اعلامی چالکو؛ با تبلیغات/بازنشر مستقل تأیید شد.",
+      "value": 2705,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) — official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 2705,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "中国金属资讯网 (i001.com) — Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 2705,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_ao_guizhou",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "چالکو (China Aluminum Corporation of China)",
+      "product": "آلومینای متالورژیکی — گوئیژو",
+      "productEn": "Smelter-grade alumina — Guizhou",
+      "scope": "Guizhou",
+      "unit": "CNY/t",
+      "note": "قیمت نقدی اعلامی چالکو؛ با تبلیغات/بازنشر مستقل تأیید شد.",
+      "value": 2715,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) — official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 2715,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "中国金属资讯网 (i001.com) — Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 2715,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_ao_guangxi",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "چالکو (China Aluminum Corporation of China)",
+      "product": "آلومینای متالورژیکی — گوانگشی",
+      "productEn": "Smelter-grade alumina — Guangxi",
+      "scope": "Guangxi",
+      "unit": "CNY/t",
+      "note": "قیمت نقدی اعلامی چالکو؛ با تبلیغات/بازنشر مستقل تأیید شد.",
+      "value": 2630,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) — official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 2630,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "中国金属资讯网 (i001.com) — Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 2630,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "hongqiao_al",
+      "category": "company",
+      "company": "China Hongqiao",
+      "companyFa": "چاینا هونگ‌چیائو (China Hongqiao / Weiqiao)",
+      "product": "آلومینیوم شمش (Hongqiao Aluminium Ingot)",
+      "productEn": "Hongqiao aluminium ingot",
+      "scope": "China spot",
+      "unit": "CNY/t",
+      "note": "شمش آلومینیوم هونگ‌چیائو؛ دو منبع مستقل بازار.",
+      "value": 20130,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "AluSeek — China aluminium spot prices",
+          "url": "https://www.aluseek.com/prices",
+          "domain": "aluseek.com",
+          "value": 20130,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "大沥铝材网 (lvdingjia.com) — daily spot prices",
+          "url": "https://www.lvdingjia.com/price/hongqiao",
+          "domain": "lvdingjia.com",
+          "value": 20130,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "smm_ao",
+      "category": "index",
+      "company": "SMM",
+      "companyFa": "شانگهای متالز مارکت (SMM)",
+      "product": "شاخص آلومینای چین (Al₂O₃ ≥ 98.5%)",
+      "productEn": "SMM China Alumina Index (Al₂O₃ ≥ 98.5%)",
+      "scope": "China ex-works",
+      "unit": "CNY/t",
+      "note": "شاخص SMM؛ تاریخ SMM ۱۴ دسامبر و AluSeek ۱۵ دسامبر، اختلاف ۰٫۰۵ یوان (کمتر از ۰٫۵٪).",
+      "value": 2635.83,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "Shanghai Metals Market (SMM) news",
+          "url": "https://news.metal.com/newscontent/GPMJS6FJ7DSUC6DYOX3VT2VF6RZOQ242TF5GCKI-smm-alumina-index-shows-mixed-movements-across-regions-on-december-14",
+          "domain": "news.metal.com",
+          "value": 2635.88,
+          "date": "2026-12-14",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "AluSeek — China aluminium spot prices",
+          "url": "https://www.aluseek.com/prices",
+          "domain": "aluseek.com",
+          "value": 2635.83,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "smm_al",
+      "category": "index",
+      "company": "SMM",
+      "companyFa": "شانگهای متالز مارکت (SMM)",
+      "product": "آلومینیوم A00 — شاخص شانگهای/شرق چین",
+      "productEn": "SMM A00 Aluminium Ingot (Shanghai / East China)",
+      "scope": "Shanghai / East China",
+      "unit": "CNY/t",
+      "note": "شاخص نقدی SMM A00؛ با قیمت بازار Shanghai A00 در AluSeek تطبیق داده شد.",
+      "value": 19950,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "Worthwill — SMM China aluminium price",
+          "url": "https://www.worthwillaluminium.com/aluminum-price/smm/",
+          "domain": "worthwillaluminium.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "AluSeek — China aluminium spot prices",
+          "url": "https://www.aluseek.com/prices",
+          "domain": "aluseek.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "changjiang_al",
+      "category": "index",
+      "company": "Changjiang",
+      "companyFa": "چانگ‌جیانگ (Changjiang Nonferrous Metals)",
+      "product": "آلومینیوم A00 — بازار چانگ‌جیانگ",
+      "productEn": "Changjiang A00 Aluminium",
+      "scope": "China spot",
+      "unit": "CNY/t",
+      "note": "قیمت A00 چانگ‌جیانگ؛ دو منبع بازار مستقل.",
+      "value": 19950,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "Worthwill — SMM China aluminium price",
+          "url": "https://www.worthwillaluminium.com/aluminum-price/changjiang/",
+          "domain": "worthwillaluminium.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "AluSeek — China aluminium spot prices",
+          "url": "https://www.aluseek.com/prices",
+          "domain": "aluseek.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "shfe_al",
+      "category": "exchange",
+      "company": "SHFE",
+      "companyFa": "بورس آتی شانگهای (SHFE)",
+      "product": "فیوچرز آلومینیوم — قرارداد اصلی، قیمت پایانی",
+      "productEn": "SHFE Aluminium main contract close",
+      "scope": "Contract 2702",
+      "unit": "CNY/t",
+      "note": "قرارداد اصلی 2702؛ تطبیق جدول Worldal با سری روزانهٔ سینا.",
+      "value": 18860,
+      "date": "2026-12-14",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "Worldal / cnal.com — SHFE close table",
+          "url": "http://www.worldal.com/market/shfe/2026-12-14/179723178275615.shtml",
+          "domain": "worldal.com",
+          "value": 18860,
+          "date": "2026-12-14",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "stock2.finance.sina.com.cn",
+          "url": "https://stock2.finance.sina.com.cn/futures/api/jsonp.php",
+          "domain": "stock2.finance.sina.com.cn",
+          "value": 18860,
+          "date": "2026-12-14",
+          "via": "Sina daily K-line feed",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "shfe_ao",
+      "category": "exchange",
+      "company": "SHFE",
+      "companyFa": "بورس آتی شانگهای (SHFE)",
+      "product": "فیوچرز آلومینا — قرارداد اصلی، قیمت پایانی",
+      "productEn": "SHFE Alumina main contract close",
+      "scope": "Contract 2702",
+      "unit": "CNY/t",
+      "note": "قرارداد اصلی 2702؛ تطبیق جدول Worldal با سری روزانهٔ سینا.",
+      "value": 2628,
+      "date": "2026-12-14",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "Worldal / cnal.com — SHFE close table",
+          "url": "http://www.worldal.com/market/shfe/2026-12-14/179723178275615.shtml",
+          "domain": "worldal.com",
+          "value": 2628,
+          "date": "2026-12-14",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "stock2.finance.sina.com.cn",
+          "url": "https://stock2.finance.sina.com.cn/futures/api/jsonp.php",
+          "domain": "stock2.finance.sina.com.cn",
+          "value": 2628,
+          "date": "2026-12-14",
+          "via": "Sina daily K-line feed",
+          "agrees": true
+        }
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "name": "Chalco (Chinalco)",
+      "nameFa": "چالکو",
+      "status": "verified",
+      "note": "حداقل یک قیمت محصول با تأیید دو منبع معتبر ثبت شد."
+    },
+    {
+      "name": "China Hongqiao / Weiqiao",
+      "nameFa": "چاینا هونگ‌چیائو / وی‌چیائو",
+      "status": "verified",
+      "note": "حداقل یک قیمت محصول با تأیید دو منبع معتبر ثبت شد."
+    },
+    {
+      "name": "Shandong Xinfa",
+      "nameFa": "شاندونگ شین‌فا",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "East Hope (Sanmenxia)",
+      "nameFa": "ایست هوپ (سانمن‌شیا)",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Nanshan",
+      "nameFa": "نانشان",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Hangzhou Jinjiang",
+      "nameFa": "هانگژو جین‌جیانگ",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Guangxi Huasheng",
+      "nameFa": "گوانگشی هوآشنگ",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Wanji Xiangjiang",
+      "nameFa": "وانجی شیانگ‌جیانگ",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Guizhou Guanglv",
+      "nameFa": "گوئیژو گوانگ‌لو",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Henan Zhongfu",
+      "nameFa": "هنان ژونگ‌فو",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Chalco Chongqing",
+      "nameFa": "چالکو چونگ‌چینگ",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Chalco Guizhou Huajin",
+      "nameFa": "چالکو گوئیژو هوآجین",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Chalco Guangxi Pingguo",
+      "nameFa": "چالکو گوانگشی پینگ‌گو",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Chalco Shandong",
+      "nameFa": "چالکو شاندونگ",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Chalco Shanxi New Material",
+      "nameFa": "چالکو شانشی نیو متریال",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Chalco Shanxi Huaxing",
+      "nameFa": "چالکو شانشی هوآشینگ",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Chalco Xinghua Technology",
+      "nameFa": "چالکو شینگ‌هوا تکنولوژی",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Chalco Zhengzhou",
+      "nameFa": "چالکو ژنگژو",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Chalco Zhongzhou",
+      "nameFa": "چالکو ژونگژو",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Chalco Zunyi",
+      "nameFa": "چالکو زونیی",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Guixi Huayin",
+      "nameFa": "گویی‌شی هوآیین",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Jiaokou",
+      "nameFa": "جیائوکو",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Kaiman",
+      "nameFa": "کایمان",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Lubei",
+      "nameFa": "لوبی",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Luneng Jinbei",
+      "nameFa": "لوننگ جین‌بی",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Nanchuan",
+      "nameFa": "نانچوان",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Pingdingshan",
+      "nameFa": "پینگ‌دینگ‌شان",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Shanxi Tongde",
+      "nameFa": "شانشی تونگ‌ده",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Wusheng (Pinglu)",
+      "nameFa": "ووشنگ (پینگ‌لو)",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Yangquan",
+      "nameFa": "یانگ‌چوان",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Yimei",
+      "nameFa": "یی‌می",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Yunnan",
+      "nameFa": "یون‌نان",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Zhongmei",
+      "nameFa": "ژونگ‌می",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Dingtai Tuoyuan",
+      "nameFa": "دینگ‌تای توئویوان",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    },
+    {
+      "name": "Zhengzhou Institute",
+      "nameFa": "مؤسسه ژنگژو",
+      "status": "unverified",
+      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+    }
+  ],
+  "indices": [
+    {
+      "key": "smm_ao",
+      "name": "SMM Alumina Index",
+      "status": "verified",
+      "note": "شاخص آلومینای چین؛ تأیید دو منبع."
+    },
+    {
+      "key": "smm_al",
+      "name": "SMM A00 Aluminium",
+      "status": "verified",
+      "note": "شاخص A00؛ تأیید دو منبع."
+    },
+    {
+      "key": "mysteel_ao",
+      "name": "Mysteel Alumina",
+      "status": "unverified",
+      "note": "قیمت‌های Mysteel پشت اشتراک است و عدد عمومیِ دو‌منبعی منتشر نمی‌شود."
+    },
+    {
+      "key": "alibaba_ao",
+      "name": "Alibaba Alumina",
+      "status": "unverified",
+      "note": "لیست‌های Alibaba قیمت‌های پراکندهٔ فروشندگان‌اند و شاخص قابل راستی‌آزمایی با دو منبع نیستند."
+    }
+  ],
+  "reference": {
+    "lmeOfficialSettlement": {
+      "value": 3071,
+      "date": "2026-12-14",
+      "unit": "USD/t"
+    },
+    "smmA00UsdReference": {
+      "value": 2983,
+      "date": "2026-12-15",
+      "unit": "USD/t"
+    }
+  }
+}

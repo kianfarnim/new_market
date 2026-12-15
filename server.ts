@@ -17,6 +17,9 @@ import { Hub, VERSION, utcnow } from './src/hub.ts';
 import { computeRollingSentiment, scoreHeadlineSentiment } from './src/utils/sentiment.ts';
 import { attachAnalysis } from './src/analysis/index.ts';
 import { attachSqlite, type Persistence } from './src/storage/sqlite.ts';
+import { aiStatus, handleAiRequest } from './src/ai/assistant.ts';
+import { focusPayload } from './src/focus.ts';
+import { chinaPricesPayload } from './src/china-prices.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -337,6 +340,23 @@ export function createGatewayServer(cfg: GatewayConfig) {
       rollingSentiment,
       events: sliced,
     });
+  });
+
+  app.get('/api/focus', (_req, res) => {
+    res.json(focusPayload(hub, hub.status()));
+  });
+
+  app.get('/api/china-prices', (_req, res) => {
+    res.json(chinaPricesPayload());
+  });
+
+  app.get('/api/ai/status', (_req, res) => {
+    res.json(aiStatus(process.env));
+  });
+
+  app.post('/api/ai/chat', async (req, res) => {
+    const out = await handleAiRequest(hub, process.env, req.body);
+    res.status(out.status).json(out.data);
   });
 
   app.get('/api/metalcharts/aluminium', async (req, res) => {

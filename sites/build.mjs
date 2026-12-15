@@ -413,8 +413,12 @@ function patchDashboard(html) {
   }
   const liveAnchor = '<section id="live" class="pane" hidden>';
   if (!html.includes(liveAnchor)) throw new Error('dashboard patch anchor missing: live pane');
-  html = html.replace(liveAnchor, `${liveAnchor}\n${FOCUS_HTML}`);
-  html = html.replace('  function gwStatus(ad) {', `${FOCUS_JS}\n${REST_FALLBACK}\n  function gwStatus(ad) {`);
+  if (!html.includes('id="alxF"')) {
+    html = html.replace(liveAnchor, `${liveAnchor}\n${FOCUS_HTML}`);
+    html = html.replace('  function gwStatus(ad) {', `${FOCUS_JS}\n${REST_FALLBACK}\n  function gwStatus(ad) {`);
+  } else {
+    html = html.replace('  function gwStatus(ad) {', `${REST_FALLBACK}\n  function gwStatus(ad) {`);
+  }
   html = html.replace('ws.onopen = () => { GW.tries = 0;', 'ws.onopen = () => { restStop(); GW.tries = 0;');
   html = html.replace(
     "ws.onclose = () => { setConn('GW', GW.manualClose ? 'off' : 'err',",

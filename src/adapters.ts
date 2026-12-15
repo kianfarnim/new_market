@@ -1002,6 +1002,38 @@ function xmlTag(block: string, tag: string): string {
   return m ? decodeHtml(m[1]).replace(/<[^>]+>/g, '').trim() : '';
 }
 
+const RSS_HEADERS = {
+  'User-Agent': UA['User-Agent'],
+  Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*',
+};
+
+// Fetch one feed and parse it. Network errors and 5xx/429 responses are retried (3 tries); other 4xx are not.
+export async function fetchRssFeed(feed: RssFeedConfig, include: string[]): Promise<NewsInput[]> {
+  let lastErr: unknown = new Error('feed fetch failed');
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      if (attempt > 0) await sleep(1000 * 2 ** (attempt - 1));
+      const r = await fetch(feed.url, { headers: RSS_HEADERS, signal: AbortSignal.timeout(20000) });
+      if (!r.ok) {
+        const e = new Error(`HTTP ${r.status}`) as Error & { noRetry?: boolean };
+        if (r.status >= 400 && r.status < 500 && r.status !== 429) e.noRetry = true;
+        throw e;
+      }
+      let items = RssAdapter.parse(await r.text(), feed.name || 'rss');
+      if (include.length > 0) {
+        items = items.filter((n) =>
+          include.some((k) => `${n.title || ''} ${n.summary || ''}`.toLowerCase().includes(k)),
+        );
+      }
+      return items;
+    } catch (e) {
+      lastErr = e;
+      if ((e as { noRetry?: boolean }).noRetry) break;
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
+}
+
 export class RssAdapter extends Adapter {
   name = 'rss';
   src = 'RSS';
@@ -1049,26 +1081,30 @@ export class RssAdapter extends Adapter {
 
     while (!this.stopFlag) {
       let total = 0;
+      const failed: string[] = [];
       for (const f of feeds) {
         try {
-          const r = await fetch(f.url, { headers: UA, signal: AbortSignal.timeout(20000) });
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          const text = await r.text();
-          let items = RssAdapter.parse(text, f.name || 'rss');
-          if (include.length > 0) {
-            items = items.filter((n) =>
-              include.some((k) => `${n.title || ''} ${n.summary || ''}`.toLowerCase().includes(k)),
-            );
-          }
+          const items = await fetchRssFeed(f, include);
           await this.hub.publishNews(items);
           total += items.length;
         } catch (e) {
-          this.hub.note('warn', `rss ${f.name || f.url}: ${e instanceof Error ? e.message : String(e)}`);
+          const label = f.name || f.url;
+          failed.push(label);
+          this.hub.note('warn', `rss ${label}: ${e instanceof Error ? e.message : String(e)}`);
         }
       }
       this.count += total;
-      this.ok(`${feeds.length} feeds · ${total} items scanned`);
-      await sleep(every * 1000);
+      const okFeeds = feeds.length - failed.length;
+      if (feeds.length > 0 && okFeeds === 0) {
+        this.err(`all ${feeds.length} feeds failed: ${failed.join(', ')}`);
+      } else {
+        this.ok(
+          `${okFeeds}/${feeds.length} feeds · ${total} items scanned` +
+            (failed.length ? ` · retry failed in 60s: ${failed.join(', ')}` : ''),
+        );
+      }
+      // Retry failed feeds soon instead of waiting the full interval.
+      await sleep((failed.length ? Math.min(every, 60) : every) * 1000);
     }
   }
 }
@@ -1430,6 +1466,14 @@ export class FinancialNewsAdapter extends Adapter {
   private fetchedCount = 0;
   private activeProviders: string[] = [];
   private inFlight: Promise<FinancialNewsMeta> | null = null;
+  private rssFeeds: RssFeedConfig[] = [];
+  private rssInclude: string[] = [];
+
+  constructor(hub: Hub, cfg: Record<string, unknown> = {}) {
+    super(hub, cfg);
+    if (Array.isArray(cfg.feeds)) this.rssFeeds = cfg.feeds as RssFeedConfig[];
+    if (Array.isArray(cfg.include_keywords)) this.rssInclude = (cfg.include_keywords as string[]).map((k) => k.toLowerCase());
+  }
 
   private getNewsApiKey(): string {
     return this.secret('api_key', 'ALX_NEWSAPI_KEY');
@@ -1548,12 +1592,27 @@ export class FinancialNewsAdapter extends Adapter {
             this.err(`NewsAPI fallback: ${e instanceof Error ? e.message : String(e)}`);
           }
         }
-        const yfItems = await this.fetchYahooFinanceNews().catch(() => []);
+        const [yfItems, rssResults] = await Promise.all([
+          this.fetchYahooFinanceNews().catch(() => []),
+          Promise.allSettled(this.rssFeeds.map((f) => fetchRssFeed(f, this.rssInclude))),
+        ]);
         if (yfItems.length > 0) {
           collected.push(...yfItems);
           providers.push('Yahoo Finance News');
         }
-        providers.push('Google News / Mining.com RSS');
+        let rssCount = 0;
+        rssResults.forEach((res, i) => {
+          if (res.status === 'fulfilled') {
+            for (const n of res.value) {
+              collected.push({ title: n.title || '', url: n.url || '', src: n.src || 'RSS', ts: typeof n.t === 'string' || typeof n.t === 'number' ? n.t : new Date().toISOString(), summary: n.summary || '' });
+            }
+            rssCount += res.value.length;
+          } else {
+            const label = this.rssFeeds[i]?.name || this.rssFeeds[i]?.url || 'rss';
+            this.hub.note('warn', `rss ${label}: ${res.reason instanceof Error ? res.reason.message : String(res.reason)}`);
+          }
+        });
+        if (rssCount > 0) providers.push('Google News / Mining.com RSS');
 
         if (collected.length > 0) {
           await this.hub.publishNews(collected);
@@ -1570,7 +1629,7 @@ export class FinancialNewsAdapter extends Adapter {
       }
       return {
         newsApiConfigured: Boolean(newsApiKey),
-        providers: this.activeProviders.length ? [...this.activeProviders] : ['Google News / Mining.com RSS'],
+        providers: this.activeProviders.length ? [...this.activeProviders] : ['RSS'],
         lastFetchAt: this.lastFetchAt,
         fetchedCount: this.fetchedCount,
       };
@@ -1600,7 +1659,12 @@ export function buildAdapters(hub: Hub, cfg: GatewayConfig): Record<string, Adap
     fedrate: new FedRateAdapter(hub, acfg.fedrate || { enabled: true }),
     tgju: new TgjuAdapter(hub, acfg.tgju),
     exchangerate: new ExchangeRateApiAdapter(hub, acfg.exchangerate || { enabled: true }),
-    financialnews: new FinancialNewsAdapter(hub, acfg.financialnews || { enabled: true }),
+    financialnews: new FinancialNewsAdapter(hub, {
+      ...(acfg.financialnews || { enabled: true }),
+      enabled: acfg.financialnews?.enabled ?? true,
+      feeds: acfg.rss?.feeds || [],
+      include_keywords: acfg.rss?.include_keywords || [],
+    }),
     navasan: new NavasanAdapter(hub, acfg.navasan),
     yahoo: new YahooAdapter(hub, acfg.yahoo),
     http: new HttpJsonAdapter(hub, acfg.http),

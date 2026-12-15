@@ -133,12 +133,7 @@ textarea.code{font:11.5px var(--mono);direction:ltr;width:100%;min-height:90px;b
 .news-item small{grid-column:2;color:var(--muted)}
 mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
 .tag{font-size:10px;padding:0 5px;border-radius:2px;background:var(--panel3);color:var(--muted);margin-inline-start:4px}
-.mg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;padding:10px}
-.mg-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.mg-in label{display:flex;flex-direction:column;font-size:11.5px;background:var(--panel2);padding:5px 7px;border-radius:3px;border:1px solid var(--line)}
-.mg-in input{direction:ltr;font:12px var(--mono);min-height:26px;padding:1px 6px}
-.mg-in label.live{border-color:var(--accent)}
-.mg-in label.live::after{content:"LIVE";font:700 9px var(--mono);color:var(--accent);align-self:flex-end}
+
 .t-dlg{width:min(900px,96vw);max-height:88vh;overflow:auto;padding:0;border:1px solid var(--accent);background:var(--surface);color:var(--text);border-radius:4px}
 .t-dlg::backdrop{background:#000b}
 .t-dlg .t-body{font-size:13px}
@@ -147,8 +142,8 @@ mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
 .sess b{font:700 14px var(--mono);display:block;direction:ltr;text-align:left}
 .pill-ok{color:var(--up)}.pill-bad{color:var(--dn)}
 .ackd{opacity:.55}
-@media(max-width:1100px){.lv-grid,.lv-grid3,.mg-grid{grid-template-columns:1fr}}
-@media(max-width:700px){.tb-clocks{display:none}.mg-in{grid-template-columns:1fr}.t-table{font-size:11px}}
+@media(max-width:1100px){.lv-grid,.lv-grid3{grid-template-columns:1fr}}
+@media(max-width:700px){.tb-clocks{display:none}.t-table{font-size:11px}}
 @media print{#termbar,#simBanner{display:none}}
 .lg-toolbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:12px}
 .lg-toolbar label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
@@ -180,8 +175,80 @@ mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
 .mc-news-card-fresh{animation:mcNewsCardIn 520ms cubic-bezier(.22,1,.36,1)}
 @keyframes mcNewsCardIn{0%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:translateY(0)}}
 @media(max-width:1100px){.lg-layout{grid-template-columns:1fr}.lg-inspect{max-height:none}#lgCanvas,.lg-canvas-wrap{height:520px}}
-</style><script id="alx-skin-boot">(function(){var d=document.documentElement,s='terminal';try{var c=JSON.parse(localStorage.getItem('alx.cfg.v2')||'{}');if(c.skin)s=c.skin}catch(e){}d.dataset.skin=s;if(s==='terminal')d.dataset.theme='dark'})();</script><body><div id="termbar"><div class="tb-row"><span class="tb-brand">ALX<b>TERMINAL</b></span><div class="tb-cmd"><span>⟩</span><input id="cmd" list="cmdList" autocomplete="off" spellcheck="false" dir="ltr" aria-label="خط فرمان" placeholder="LMAHDS03 Comdty GP · CURVE · ARB · MRG · ALRT LME_3M &lt; 2750 · HELP   ( / )"><datalist id="cmdList"></datalist></div><div id="connLights" class="tb-lights" aria-live="polite"></div><div id="clocks" class="tb-clocks"></div><div class="tb-sets"><select id="skinSel" aria-label="پوسته"><option value="terminal">پوستهٔ ترمینال</option><option value="atlas">پوستهٔ اطلس</option></select><select id="digitSel" aria-label="نوع ارقام"><option value="en">0-9</option><option value="fa">۰-۹</option></select></div></div><div id="tape" class="tb-tape" dir="ltr" aria-label="نوار قیمت"><div class="tape-in" id="tapeIn"></div></div></div><div id="simBanner" hidden>حالت شبیه‌سازی فعال است — اعداد با برچسب SIM واقعی نیستند و ذخیره نمی‌شوند.</div><header><div class="wrap"><div class="eyebrow"><span>اطلس فلزات پایه &nbsp; / &nbsp; میز تحلیل بازرگانی</span><b class="eng">MARKET INTELLIGENCE &nbsp; / &nbsp; LIVE TERMINAL &nbsp; / &nbsp; NETWORK EXPLORER</b><label class="theme-control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>ظاهر داشبورد <select id="themeMode" aria-label="تم کل داشبورد"><option value="system">مطابق دستگاه</option><option value="light">روشن</option><option value="dark">تیره</option></select></label></div><div class="mast"><div><h1>رصدخانهٔ قیمت و حاشیهٔ آلومینیوم</h1><p>خرید از چین، تولید در ایران و قیمت‌گذاری جهانی • پایش لحظه‌ای بازار با اتصال به بلومبرگ و منابع عمومی، شبکهٔ متغیرها، شواهد و مدل‌های مالی در یک ترمینال.</p></div><div class="atom" dir="ltr"><sup>13</sup> Al</div></div></div></header><main class="wrap"><noscript>برای نمایش گراف تعاملی، فایل را در مرورگری با JavaScript فعال باز کنید.</noscript><div class="stats" id="stats"></div><nav class="tabs" aria-label="بخش‌های داشبورد"><button data-tab="live" class="tl">ترمینال زنده</button><button data-tab="margin" class="tl">حاشیهٔ زنده</button><button data-tab="alerts" class="tl">هشدار و تقویم<span id="alertDot" class="alert-dot" hidden></span></button><button data-tab="news" class="tl">اخبار</button><button data-tab="conn" class="tl">اتصالات داده</button><button data-tab="livegraph" class="tl">گراف هوشمند زنده</button><button data-tab="insight" class="tl">تحلیل و چشم‌انداز</button><button data-tab="map">شبکهٔ روابط</button></nav>
+</style><script id="alx-skin-boot">(function(){var d=document.documentElement,s='terminal';try{var c=JSON.parse(localStorage.getItem('alx.cfg.v2')||'{}');if(c.skin)s=c.skin}catch(e){}d.dataset.skin=s;if(s==='terminal')d.dataset.theme='dark'})();</script><body><div id="termbar"><div class="tb-row"><span class="tb-brand">ALX<b>TERMINAL</b></span><div class="tb-cmd"><span>⟩</span><input id="cmd" list="cmdList" autocomplete="off" spellcheck="false" dir="ltr" aria-label="خط فرمان" placeholder="LMAHDS03 Comdty GP · CURVE · ARB · ALRT LME_3M &lt; 2750 · HELP   ( / )"><datalist id="cmdList"></datalist></div><div id="connLights" class="tb-lights" aria-live="polite"></div><div id="clocks" class="tb-clocks"></div><div class="tb-sets"><select id="skinSel" aria-label="پوسته"><option value="terminal">پوستهٔ ترمینال</option><option value="atlas">پوستهٔ اطلس</option></select><select id="digitSel" aria-label="نوع ارقام"><option value="en">0-9</option><option value="fa">۰-۹</option></select></div></div><div id="tape" class="tb-tape" dir="ltr" aria-label="نوار قیمت"><div class="tape-in" id="tapeIn"></div></div></div><div id="simBanner" hidden>حالت شبیه‌سازی فعال است — اعداد با برچسب SIM واقعی نیستند و ذخیره نمی‌شوند.</div><header><div class="wrap"><div class="eyebrow"><span>اطلس فلزات پایه &nbsp; / &nbsp; میز تحلیل بازرگانی</span><b class="eng">MARKET INTELLIGENCE &nbsp; / &nbsp; LIVE TERMINAL &nbsp; / &nbsp; NETWORK EXPLORER</b><label class="theme-control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>ظاهر داشبورد <select id="themeMode" aria-label="تم کل داشبورد"><option value="system">مطابق دستگاه</option><option value="light">روشن</option><option value="dark">تیره</option></select></label></div><div class="mast"><div><h1>رصدخانهٔ قیمت و حاشیهٔ آلومینیوم</h1><p>خرید از چین، تولید در ایران و قیمت‌گذاری جهانی • پایش لحظه‌ای بازار با اتصال به بلومبرگ و منابع عمومی، شبکهٔ متغیرها، شواهد و مدل‌های مالی در یک ترمینال.</p></div><div class="atom" dir="ltr"><sup>13</sup> Al</div></div></div></header><main class="wrap"><noscript>برای نمایش گراف تعاملی، فایل را در مرورگری با JavaScript فعال باز کنید.</noscript><div class="stats" id="stats"></div><nav class="tabs" aria-label="بخش‌های داشبورد"><button data-tab="live" class="tl">ترمینال زنده</button><button data-tab="alerts" class="tl">هشدار و تقویم<span id="alertDot" class="alert-dot" hidden></span></button><button data-tab="news" class="tl">اخبار</button><button data-tab="conn" class="tl">اتصالات داده</button><button data-tab="livegraph" class="tl">گراف هوشمند زنده</button><button data-tab="insight" class="tl">تحلیل و چشم‌انداز</button><button data-tab="china" class="tl">قیمت‌های چین</button><button data-tab="map">شبکهٔ روابط</button></nav>
 <section id="live" class="pane" hidden>
+<style id="alx-focus-css">
+#alxF{margin:12px 0 16px;border:1px solid rgba(127,131,140,.35);border-radius:14px;background:rgba(127,131,140,.08);color:inherit;overflow:hidden}
+#alxF .fh{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid rgba(127,131,140,.28);flex-wrap:wrap}
+#alxF .fh b{font-size:13px;letter-spacing:.02em}
+#alxF .fh small{display:block;color:rgba(140,146,156,.95);font-size:11px;margin-top:3px}
+#alxF .fa{display:flex;gap:8px;align-items:center;font-size:11px;color:rgba(140,146,156,.95)}
+#alxF button{cursor:pointer;border:1px solid rgba(127,131,140,.4);background:rgba(127,131,140,.12);color:inherit;border-radius:8px;padding:4px 10px;font:inherit}
+#alxF .rank{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(127,131,140,.28)}
+#alxF .rk{display:flex;flex-direction:column;gap:4px;min-width:140px;font-size:11px;border:1px solid rgba(127,131,140,.3);border-radius:10px;padding:6px 8px}
+#alxF .rk .bar{height:4px;border-radius:3px;background:rgba(127,131,140,.25)}
+#alxF .rk .bar>i{display:block;height:100%;border-radius:3px;background:#0f8a5f}
+#alxF .rk .bar>i.dn{background:#c0392b}
+#alxF .tw{overflow-x:auto}
+#alxF table{width:100%;border-collapse:collapse;font-size:12px;color:inherit}
+#alxF th,#alxF td{padding:7px 10px;border-bottom:1px solid rgba(127,131,140,.25);text-align:right;vertical-align:middle;white-space:nowrap}
+#alxF th{font-size:11px;color:rgba(140,146,156,.95);font-weight:600}
+#alxF td.v{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;color:inherit}
+#alxF td .u{font-size:10px;color:rgba(140,146,156,.95);margin-inline-start:4px;font-weight:400}
+#alxF td .sr{display:block;font-size:10px;color:rgba(140,146,156,.95);font-weight:400}
+#alxF td.d{font-variant-numeric:tabular-nums}
+#alxF tr.sub td{background:rgba(127,131,140,.1);font-size:11px}
+#alxF .up{color:#2ecc8f}#alxF .dn{color:#ff6b5e}#alxF .fl{color:rgba(140,146,156,.95)}
+#alxF tr.off td{opacity:.6}
+#alxF .foot{padding:8px 14px;font-size:11px;color:rgba(140,146,156,.95);line-height:1.7}
+#alxF svg{display:block}
+#alxF .big{cursor:pointer;border:0;background:none;color:#8f97a3;font:inherit;font-size:10.5px;padding:2px 0 0;margin-inline-start:8px;text-decoration:underline;text-underline-offset:2px}
+#alxF .big:hover{color:#c9d1dc}
+#alxF td.sp{cursor:pointer}#alxF td.sp:hover{background:rgba(127,131,140,.14)}
+#alxBig{position:fixed;inset:0;z-index:90;background:rgba(6,8,12,.74);display:flex;align-items:center;justify-content:center;padding:16px}
+#alxBig[hidden]{display:none}
+#alxBig .bx{width:min(1060px,100%);max-height:calc(100vh - 32px);overflow:auto;border:1px solid rgba(127,131,140,.45);border-radius:16px;background:#0f1216;color:#e9ecf1;box-shadow:0 24px 64px rgba(0,0,0,.55);padding:14px 16px 16px}
+#alxBig .bh{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid rgba(127,131,140,.3);padding-bottom:10px;margin-bottom:12px}
+#alxBig .bh b{font-size:14px;line-height:1.5}
+#alxBig .bh small{display:block;color:#9aa0aa;font-size:11px;margin-top:4px}
+#alxBig .bf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;color:#9aa0aa}
+#alxBig select,#alxBig button{cursor:pointer;border:1px solid rgba(127,131,140,.5);background:rgba(127,131,140,.16);color:#e9ecf1;border-radius:8px;padding:5px 9px;font:inherit;font-size:11px;max-width:260px}
+#alxBig option{background:#0f1216;color:#e9ecf1}
+#alxBig .bc{background:rgba(127,131,140,.06);border:1px solid rgba(127,131,140,.22);border-radius:12px;padding:6px 4px}
+#alxBig .bc svg{display:block;width:100%}
+#alxBig .bl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px}
+#alxBig .lg{border:1px solid rgba(127,131,140,.35);border-radius:10px;padding:6px 9px;min-width:180px;flex:1 1 180px}
+#alxBig .lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px}
+#alxBig .lg small{display:block;color:#9aa0aa;font-size:10.5px;margin-top:3px;line-height:1.6}
+#alxBig .note{color:#9aa0aa;font-size:10.5px;margin-top:8px;line-height:1.8}
+#alxBig .up{color:#2ecc8f}#alxBig .dn{color:#ff6b5e}
+@media(max-width:820px){#alxF th.c7,#alxF th.c30,#alxF td.s7,#alxF td.s30{display:none}#alxBig .bx{padding:10px}#alxBig .bh small{font-size:10px}}
+</style>
+
+<div id="alxF">
+  <div class="fh">
+    <div><b>TERMINAL ⟩ مانیتور درخواستی بازار</b><small id="alxFs">نرخ بهره و بازده آمریکا · آلومینا و آلومینیوم شانگهای · آلومینیوم لندن · SMM / Mysteel / Alibaba</small></div>
+    <div class="fa"><span id="alxUpd">—</span><button id="alxR" type="button">به‌روزرسانی</button></div>
+  </div>
+  <div class="rank" id="alxRank"></div>
+  <div class="tw"><table><thead><tr><th>شاخص</th><th>آخرین مقدار</th><th class="c7">۷ روزه</th><th class="c30">۳۰ روزه</th><th class="c7">روند ۷ روز</th><th class="c30">روند ۳۰ روز</th></tr></thead><tbody id="alxTb"><tr><td colspan="6" class="fl">در حال دریافت…</td></tr></tbody></table></div>
+  <div class="foot" id="alxFnote">هر ردیف: آخرین مقدار، تغییر ۷ روزه و ۳۰ روزه، و نمودار روند همان بازه. برای دیدن نمودار بزرگ ۳۰ روزه روی «نمای بزرگ» یا خود نمودار بزنید.</div>
+</div>
+<div id="alxBig" hidden>
+  <div class="bx" role="dialog" aria-modal="true" aria-labelledby="alxBigT">
+    <div class="bh">
+      <div><b id="alxBigT">نمای بزرگ شاخص</b><small>نمودار بزرگ بازهٔ انتخابی، با امکان مقایسهٔ یک شاخص دوم روی همان نمودار.</small></div>
+      <div class="bf">
+        <label>بازه <select id="alxWin"><option value="30">۳۰ روزه (یک‌ماهه)</option><option value="7">۷ روزه</option></select></label>
+        <label>مقایسه با <select id="alxCmp"><option value="">— بدون مقایسه —</option></select></label>
+        <button id="alxBigX" type="button">بستن</button>
+      </div>
+    </div>
+    <div class="bc" id="alxBigC"></div>
+    <div class="bl" id="alxBigL"></div>
+    <div class="note" id="alxBigN"></div>
+  </div>
+</div>
 <div class="lv-grid">
 <article class="panel t-panel" id="weiPanel"><div class="t-head"><b>WEI ⟩ مانیتور بازار</b><div class="t-tools"><span id="grpChips"></span><input id="weiQ" type="search" placeholder="فیلتر نماد / تیکر…" aria-label="فیلتر مانیتور"><button id="weiCsv" title="خروجی CSV از تابلوی فعلی">CSV</button></div></div><div class="t-scroll" id="weiWrap"><table class="t-table" id="weiTable"></table></div><div class="t-note" id="weiNote"></div></article>
 <article class="panel t-panel" id="gpPanel"><div class="t-head"><b id="gpTitle">GP ⟩</b><div class="t-tools"><select id="gpSel" aria-label="نماد نمودار"></select><span id="gpRanges" class="t-ranges"></span><label><input type="checkbox" id="gpMA20">MA20</label><label><input type="checkbox" id="gpMA50">MA50</label><select id="gpCmp" aria-label="سری مقایسه"></select></div></div><div id="gpChart" class="t-chart"></div><div id="gpStats" class="t-kv"></div><div class="t-foot"><button id="gpDetail">منشأ، کیفیت و ورود دستی</button><button id="gpMap">نمایش در شبکهٔ روابط</button><button id="gpAlert">＋ هشدار روی این نماد</button></div></article>
@@ -193,11 +260,6 @@ mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
 <article class="panel t-panel"><div class="t-head"><b>ALRT ⟩ آخرین هشدارها</b><div class="t-tools"><button id="ackAll">تأیید همه</button><button data-go="alerts">قواعد</button></div></div><div class="t-scroll short" id="alertMini"></div></article>
 <article class="panel t-panel"><div class="t-head"><b>DQ ⟩ سلامت و تازگی داده</b><button data-go="conn">اتصالات</button></div><div id="dqMini" class="t-scroll short"></div></article>
 </div>
-</section>
-<section id="margin" class="pane" hidden>
-<article class="panel t-panel"><div class="t-head"><b>MRG ⟩ حاشیهٔ زندهٔ ذوب (فرمول F4، ورودی‌های قابل اتصال)</b><div class="t-tools"><button id="mgReset">بازگرداندن مفروضات نمونهٔ F4</button></div></div>
-<p class="t-note">همان فرمول ماشین‌حساب نمونهٔ F4 فایل، با این تفاوت که ورودی‌های دارای برچسب LIVE از آخرین دادهٔ معتبر پر می‌شوند. خروجی ابزار پایش است، نه حاشیهٔ حسابرسی‌شده؛ مفروضات واقعی پرونده را جایگزین کنید.</p>
-<div class="mg-grid"><div><div class="formrow" id="mgLinks"></div><div class="mg-in" id="mgInputs"></div></div><div><div id="mgOut"></div><div id="mgWater" class="t-chart"></div><div id="mgSens"></div></div></div></article>
 </section>
 <section id="alerts" class="pane" hidden>
 <div class="lv-grid">
@@ -235,7 +297,53 @@ mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
 <article class="panel t-panel"><div class="t-head"><b>DQ ⟩ دفتر کیفیت داده (رد، قرنطینه، اختلاف منابع)</b><button id="dqClear">پاک‌کردن</button></div><div id="dqLog" class="t-scroll mid"></div></article>
 <article class="panel"><h3>ملاحظات مجوز و انطباق</h3><p class="fine">دادهٔ Bloomberg Desktop API فقط برای کاربر دارای مجوز روی همان رایانه است؛ توزیع در شبکه یا برای کاربران دیگر به B-PIPE یا مجوز سرور نیاز دارد. نمایش و بازتوزیع قیمت‌های LME، SHFE، CME و ارزیابی‌های Platts/Fastmarkets/SMM تابع مجوز همان ناشر است. خواندن جدول عمومی Westmetall باید با فاصلهٔ زمانی معقول و مطابق شرایط استفادهٔ آن سایت باشد. این داشبورد داده را به هیچ سروری غیر از اتصال‌های تعریف‌شده توسط شما ارسال نمی‌کند.</p></article>
 </section>
-<section id="insight" class="pane" hidden></section> <section id="livegraph" class="pane" hidden>
+<section id="china" class="pane" hidden>
+<style id="alx-china-css">
+#china .cn-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+#china .cn-card{border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:8px 10px}
+#china .cn-card small{display:block;color:var(--muted);font-size:10.5px}
+#china .cn-card b{display:block;font:800 20px/1.5 var(--mono);color:var(--strong);direction:ltr;text-align:right}
+#china .cn-sec{margin:12px 0 6px;font:700 12px var(--mono),Vazirmatn,sans-serif;color:var(--accent)}
+#china .t-body{overflow-x:auto}
+#china table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+#china th:nth-child(1),#china td:nth-child(1){width:22%}
+#china th:nth-child(2),#china td:nth-child(2){width:34%}
+#china th:nth-child(3),#china td:nth-child(3){width:18%}
+#china th:nth-child(4),#china td:nth-child(4){width:26%}
+#china th{position:sticky;top:0;background:var(--panel3);color:var(--muted);font:600 10.5px var(--mono),Vazirmatn;text-align:right;padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
+#china td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+#china tr:hover td{background:var(--hover)}
+#china td.v{font:700 13px var(--mono);direction:ltr;text-align:right;white-space:nowrap;color:var(--strong)}
+#china td.u{font-size:10.5px;color:var(--muted);white-space:nowrap}
+#china td.src{min-width:0;font-size:10px;line-height:1.8}
+#china td.src a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;margin-inline-end:6px}
+#china td.src .sv{color:var(--muted);font-family:var(--mono);direction:ltr;display:inline-block}
+#china .cn-sub{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
+#china .cn-ok{display:inline-block;font:700 9.5px/16px var(--mono);padding:0 5px;border-radius:3px;background:#0f3d26;color:#5cf0a0;white-space:nowrap}
+#china .cn-unk{display:inline-block;font:700 9.5px/16px var(--mono);padding:0 5px;border-radius:3px;background:var(--panel3);color:var(--muted);white-space:nowrap}
+#china .cn-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#china .cn-chip{border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:11px;background:var(--panel2)}
+#china .cn-chip.ok{border-color:#1f9d62;color:var(--strong)}
+#china details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel2)}
+#china summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--text)}
+#china .cn-note{font-size:11px;color:var(--muted);line-height:1.9;margin-top:8px}
+#china .cn-idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#china .cn-idx>div{border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:11.5px;background:var(--panel2)}
+#china .cn-idx small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
+@media(max-width:800px){#china .cn-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#china .cn-idx{grid-template-columns:1fr}#china th:nth-child(1),#china td:nth-child(1){width:25%}#china th:nth-child(2),#china td:nth-child(2){width:35%}#china th:nth-child(3),#china td:nth-child(3){width:17%}#china th:nth-child(4),#china td:nth-child(4){width:23%}#china td.src{font-size:9px}#china td.v{font-size:11.5px}}
+</style>
+<article class="panel t-panel">
+<div class="t-head"><b>CN ⟩ قیمت‌های تأییدشدهٔ شرکت‌های چینی</b><div class="t-tools"><span id="cnUpd" class="t-badge">—</span><button id="cnR" type="button">به‌روزرسانی</button></div></div>
+<div class="t-body">
+<div id="cnSummary" class="cn-summary"><div class="cn-card"><small>وضعیت</small><b>…</b></div></div>
+<div id="cnRows"><div class="t-empty">در حال دریافت داده‌های تأییدشده…</div></div>
+<h3 class="cn-sec">شاخص‌ها و بورس‌ها</h3>
+<div id="cnIndices" class="cn-idx"></div>
+<details id="cnCover"><summary id="cnCoverT">پوشش شرکت‌های چینی</summary><div id="cnCompanies"></div></details>
+<p class="cn-note" id="cnMethod"></p>
+</div>
+</article>
+</section> <section id="insight" class="pane" hidden></section> <section id="livegraph" class="pane" hidden>
 <article class="panel t-panel">
   <div class="t-head">
     <b>GRAPH ⟩ شبکهٔ هوشمند زندهٔ عوامل، روندها، بازیگران، خبرها و هشدارها (Cytoscape)</b>
@@ -857,19 +965,10 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     return false;
   }
 
-  // ---- Iran smelter live margin (same formula as F4 case4 in the original file)
-  function marginModel(p) {
-    const q = 1 - p.loss / 100, inc = p.fr + p.ins + p.duty + p.port + p.inland, land = (p.fob + inc) / q;
-    const nb = p.bench + p.pr - p.out, rest = p.mwh * p.pw + p.an * p.pa + p.other + p.fin - p.credit;
-    const cost = p.cons * land + rest, margin = nb - cost, ceil = (nb - rest - p.target) / p.cons;
-    return {land, nb, cost, margin, ceil, fobCeil: ceil * q - inc, breakeven: cost + p.out - p.pr, total: margin * p.ton,
-      parts: [['قیمت مرجع', p.bench], ['پریمیوم/دیسکانت', p.pr], ['مخارج فروش', -p.out], ['آلومینا', -p.cons * land], ['برق', -p.mwh * p.pw], ['آند', -p.an * p.pa], ['سایر تولید', -p.other], ['مالی', -p.fin], ['اعتبار جانبی', p.credit]]};
-  }
-
   // ---- Command line (Bloomberg-style mnemonics)
   const COMMANDS = {
     WEI:'live', MON:'live', TOP:'live', GP:'live',
-    MRG:'margin', MARGIN:'margin', BE:'margin', ALRT:'alerts', ALERT:'alerts', EVTS:'alerts', CAL:'alerts', N:'news', NEWS:'news', TOP_NEWS:'news',
+    ALRT:'alerts', ALERT:'alerts', EVTS:'alerts', CAL:'alerts', N:'news', NEWS:'news', TOP_NEWS:'news',
     CONN:'conn', DATA:'conn', DQ:'conn', SRC:'conn', MAP:'map', NET:'map', LIVEGRAPH:'livegraph', LGRAPH:'livegraph', GRAPH:'livegraph', SIG:'live', HELP:'help', H:'help'
   };
   function parseCommand(raw) {
@@ -919,7 +1018,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
   }
 
   const API = {DAY, VAT, CATALOG, DERIVED, ALL, META, GROUPS, SNAPSHOT, RULES, SRC_PRIORITY, FRESH, Store, toMs, dayKey, srcBase, prio,
-    sma, rsi, hvol, zscore, evalRule, evalAlert, marginModel, parseCommand, COMMANDS, fmt, fmtA, fmtSigned, age, lmeChain, toCSV, isDerived,
+    sma, rsi, hvol, zscore, evalRule, evalAlert, parseCommand, COMMANDS, fmt, fmtA, fmtSigned, age, lmeChain, toCSV, isDerived,
     setDigits(d) { DIGITS = d; }, get digits() { return DIGITS; }};
   G.ALX = API;
   if (typeof module !== 'undefined') module.exports = API;
@@ -935,11 +1034,11 @@ document.addEventListener('DOMContentLoaded', function () {
   const LS = {get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* quota */ } }};
   const DEF_GW = (typeof location !== 'undefined' && /^https?:$/.test(location.protocol)) ? ((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws') : 'ws://127.0.0.1:8765/ws';
   const DEF = {gwUrl:DEF_GW, gwToken:'', gwAuto:true, ecb:true, sim:false, digits:'en', skin:'terminal', sound:true, notify:false, regAlerts:true,
-    group:'ALL', gp:'LME_3M', gpRange:'6M', gpMA20:true, gpMA50:false, gpCmp:'', arb:{vat:13, duty:0, prem:0, misc:0}, mg:null, mgLinks:{bench:'LME_CASH', fob:'F4', pa:'F4'},
+    group:'ALL', gp:'LME_3M', gpRange:'6M', gpMA20:true, gpMA50:false, gpCmp:'', arb:{vat:13, duty:0, prem:0, misc:0},
     custom:[], bbgMap:{}, keywords:'backwardation, squeeze, CBAM, Hormuz, sanction, Guinea, alumina, تحریم, آلومینا'};
   const CFG = Object.assign({}, DEF, LS.get('alx.cfg.v2', {}));
   if (typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && CFG.gwUrl === 'ws://127.0.0.1:8765/ws' && location.host !== '127.0.0.1:8765') CFG.gwUrl = DEF_GW;
-  CFG.arb = Object.assign({}, DEF.arb, CFG.arb); CFG.mgLinks = Object.assign({}, DEF.mgLinks, CFG.mgLinks);
+  CFG.arb = Object.assign({}, DEF.arb, CFG.arb);
   const saveCfg = () => LS.set('alx.cfg.v2', CFG);
   A.setDigits(CFG.digits);
   Object.entries(CFG.bbgMap || {}).forEach(([id, t]) => { if (M[id] && M[id].bbg) { M[id].bbg.t = t; M[id].bbg.user = true; } });
@@ -996,7 +1095,6 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
       if (v === 'live') { renderGP(); renderSignals(); renderDQ(); renderAlertMini(); }
       if (v === 'curve') { renderCurve(); renderArb(); renderSpreadCharts(); }
-      if (v === 'margin') renderMargin();
       if (v === 'alerts') { renderAlertLog(); renderRules(); renderSessions(); renderEvents(); }
       if (v === 'conn') { renderConn(); renderDQLog(); }
       if (v === 'news') renderNews();
@@ -1418,40 +1516,6 @@ document.addEventListener('DOMContentLoaded', function () {
     chart($('stockChart'), {series:[{pts:stk.map(p => [p[0], p[1] / 1000]), color:'#4fc3f7', name:'موجودی LME (هزار تن)', area:true, last:true, dp:1}, {pts:l3, color:'var(--accent)', name:'LME 3M (محور چپ)', axis:'l', w:1.2, dp:1}], h:250, left:true, hlines:[{v:200, color:'var(--dn)', label:'SL-09 <200kt'}], ydp:0, ldp:0});
   }
 
-  // ---------- Live margin (same formula as F4)
-  const MGK = [['bench', 5], ['pr', 6], ['out', 7], ['fob', 8], ['fr', 9], ['ins', 10], ['duty', 11], ['port', 12], ['inland', 13], ['loss', 14], ['cons', 15], ['mwh', 16], ['pw', 17], ['an', 18], ['pa', 19], ['other', 20], ['fin', 21], ['credit', 22], ['target', 23], ['ton', 24]];
-  const MGFALL = {bench:2961, pr:-80, out:100, fob:400, fr:30, ins:3, duty:7, port:5, inland:5, loss:1, cons:2, mwh:14, pw:50, an:0.45, pa:600, other:230, fin:55, credit:0, target:100, ton:1000};
-  function mgDefaults() { const o = {}; MGK.forEach(([k, row]) => { let v = null, lab = k, unit = ''; try { v = cv('F4', 'ورودی', row, 'B'); lab = cv('F4', 'ورودی', row, 'A') || k; unit = cv('F4', 'ورودی', row, 'D') || ''; } catch (e) { /* workbook not embedded */ } if (k === 'loss' && Number.isFinite(v)) v *= 100; o[k] = {v:Number.isFinite(v) ? v : MGFALL[k], lab, unit:k === 'loss' ? '٪' : unit}; }); return o; }
-  const MGD = mgDefaults(); if (!CFG.mg) CFG.mg = Object.fromEntries(Object.entries(MGD).map(([k, o]) => [k, o.v]));
-  function mgLive() {
-    const o = {}, L = CFG.mgLinks, fx = S.value('USDCNY');
-    if (L.bench !== 'F4') o.bench = S.value(L.bench);
-    if (L.fob === 'CNPAR') o.fob = S.value('SMM_AO') / (1 + A.VAT) / fx + 15; else if (L.fob === 'WA') o.fob = S.value('WA_FOB') + S.value('AUS_FRT');
-    if (L.pa === 'TENDER') o.pa = S.value('ANODE_TENDER') / (1 + A.VAT) / fx;
-    return Object.fromEntries(Object.entries(o).filter(([, v]) => Number.isFinite(v)));
-  }
-  function renderMargin() {
-    const L = CFG.mgLinks;
-    if (!$('mgLinks').innerHTML) $('mgLinks').innerHTML = `<label>قیمت مرجع فروش<select data-mgl="bench"><option value="LME_CASH">LME نقدی (زنده)</option><option value="LME_3M">LME سه‌ماهه (زنده)</option><option value="F4">مقدار دستی/نمونه</option></select></label>
-      <label>FOB آلومینا<select data-mgl="fob"><option value="F4">مقدار دستی/نمونه</option><option value="CNPAR">برابری داخلی چین: SMM بدون VAT + ۱۵ دلار</option><option value="WA">FOB غرب استرالیا + کرایه</option></select></label>
-      <label>قیمت آند<select data-mgl="pa"><option value="F4">مقدار دستی/نمونه</option><option value="TENDER">تندر شاندونگ بدون VAT به دلار</option></select></label>`;
-    document.querySelectorAll('[data-mgl]').forEach(s => { s.value = L[s.dataset.mgl]; });
-    const live = mgLive(), p = {}; MGK.forEach(([k]) => { p[k] = k in live ? live[k] : +CFG.mg[k]; });
-    $('mgInputs').innerHTML = MGK.map(([k]) => `<label class="${k in live ? 'live' : ''}">${H(MGD[k].lab)} <small>${H(MGD[k].unit)}</small><input type="number" step="any" data-mg="${k}" value="${Number.isFinite(p[k]) ? +(+p[k]).toFixed(4) : ''}" ${k in live ? 'readonly title="از دادهٔ زنده"' : ''}></label>`).join('');
-    const bad = Object.values(p).some(x => !Number.isFinite(x)) || p.loss < 0 || p.loss >= 100 || p.cons <= 0 || p.ton <= 0;
-    if (bad) { $('mgOut').innerHTML = '<p class="hint">ورودی نامعتبر است؛ افت کمتر از ۱۰۰٪ و مصرف و تناژ مثبت لازم است.</p>'; $('mgWater').innerHTML = ''; $('mgSens').innerHTML = ''; return; }
-    const r = A.marginModel(p), sens = (k, d) => A.marginModel(Object.assign({}, p, {[k]:p[k] + d})).margin - r.margin;
-    const benchSrc = L.bench !== 'F4' ? `${M[L.bench].short} · ${S.status(L.bench).code} · ${tsTxt(S.ts(L.bench))}` : 'دستی';
-    $('mgOut').innerHTML = `<div class="t-kv" style="border:1px solid var(--line)">${[['حاشیهٔ پیش از مالیات (USD/t)', `<span class="${cls(r.margin)}">${fs(r.margin, 1)}</span>`], ['حاشیهٔ کل پرونده (USD)', fs(r.total, 0)], ['نت‌بک کارخانه', f(r.nb, 1)], ['هزینهٔ تمام‌شده با مالی', f(r.cost, 1)], ['شاخص فروش سربه‌سر', f(r.breakeven, 1)], ['فاصله تا سربه‌سر', `<span class="${cls(p.bench - r.breakeven)}">${fs(p.bench - r.breakeven, 1)}</span>`], ['سقف آلومینای تحویلی', f(r.ceil, 1)], ['سقف FOB برای حاشیهٔ هدف', f(r.fobCeil, 1)], ['بهای آلومینا در کارخانه', f(r.land, 1)]].map(([k, v]) => `<div><small>${H(k)}</small><b>${v}</b></div>`).join('')}</div><p class="t-note">مرجع فروش: ${H(benchSrc)}</p>`;
-    const parts = r.parts, W = Math.max(320, $('mgWater').clientWidth || 560), Hh = 230, bw = (W - 20) / (parts.length + 1); let acc = 0; const lv = [];
-    parts.forEach(([, v]) => { acc += v; lv.push(acc); }); const mx = Math.max(...lv, parts[0][1]) * 1.06, mn = Math.min(0, ...lv, r.margin) * 1.1 - 1, Y = v => 16 + (1 - (v - mn) / (mx - mn)) * (Hh - 46);
-    let g = '', run = 0;
-    parts.forEach(([n, v], i) => { const a0 = run, b0 = run + v; run = b0; const x = 6 + i * bw; g += `<rect x="${x.toFixed(1)}" y="${Math.min(Y(a0), Y(b0)).toFixed(1)}" width="${(bw * 0.78).toFixed(1)}" height="${Math.max(1, Math.abs(Y(a0) - Y(b0))).toFixed(1)}" fill="${i === 0 ? 'var(--accent)' : v >= 0 ? 'var(--up)' : 'var(--dn)'}" opacity=".85"/><text x="${(x + bw * 0.39).toFixed(1)}" y="${Hh - 14}" text-anchor="middle" style="font-size:9.5px" class="lab">${H(n)}</text><text x="${(x + bw * 0.39).toFixed(1)}" y="${(Math.min(Y(a0), Y(b0)) - 3).toFixed(1)}" text-anchor="middle" style="font-size:9.5px">${f(v, 0)}</text>`; });
-    const xm = 6 + parts.length * bw; g += `<rect x="${xm.toFixed(1)}" y="${Math.min(Y(0), Y(r.margin)).toFixed(1)}" width="${(bw * 0.78).toFixed(1)}" height="${Math.max(1, Math.abs(Y(0) - Y(r.margin))).toFixed(1)}" fill="${r.margin >= 0 ? 'var(--up)' : 'var(--dn)'}"/><text x="${(xm + bw * 0.39).toFixed(1)}" y="${Hh - 14}" text-anchor="middle" style="font-size:9.5px" class="lab">حاشیه</text><text x="${(xm + bw * 0.39).toFixed(1)}" y="${(Math.min(Y(0), Y(r.margin)) - 3).toFixed(1)}" text-anchor="middle" class="lab">${f(r.margin, 0)}</text><line x1="0" x2="${W}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--muted)"/>`;
-    $('mgWater').innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" height="${Hh}">${g}</svg>`;
-    $('mgSens').innerHTML = `<h3 class="space">حساسیت حاشیه (USD/t؛ هر سطر آزمون جدا)</h3><table class="t-table"><thead><tr><th>متغیر</th><th>افزایش</th><th>کاهش</th></tr></thead><tbody>${[['قیمت مرجع ±۱۰۰', 'bench', 100], ['FOB آلومینا ±۵۰', 'fob', 50], ['نرخ برق ±۱۰ $/MWh', 'pw', 10], ['قیمت آند ±۱۰۰', 'pa', 100], ['دیسکانت/پریمیوم خریدار ±۵۰', 'pr', 50]].map(([n, k, d]) => `<tr><td>${H(n)}</td><td class="num ${cls(sens(k, d))}">${fs(sens(k, d), 1)}</td><td class="num ${cls(sens(k, -d))}">${fs(sens(k, -d), 1)}</td></tr>`).join('')}</tbody></table>`;
-  }
-
   // ---------- News
   let NEWS = LS.get('alx.news.v2', []), newsTag = 'ALL';
   const NTAGS = {LME:/\bLME\b|London Metal/i, SHFE:/SHFE|Shanghai|China|چین/i, AO:/alumina|bauxite|آلومینا|بوکسیت/i, IRN:/Iran|ایران|\bIME\b|Tehran/i, SAN:/sanction|OFAC|تحریم|tariff|Section 232|CBAM/i, LOG:/freight|shipping|Hormuz|vessel|کرایه|هرمز/i, MAC:/\bFed\b|dollar|DXY|PMI|inflation|yuan/i};
@@ -1461,7 +1525,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('newsChips').innerHTML = Object.entries(NTL).map(([k, l]) => `<button class="chip ${newsTag === k ? 'on' : ''}" data-ntag="${k}">${H(l)}</button>`).join('');
     const q = ($('newsQ').value || '').toLowerCase(), kws = CFG.keywords.split(',').map(s => s.trim()).filter(Boolean), re = kws.length ? new RegExp('(' + kws.map(k => H(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi') : null;
     const xs = NEWS.filter(n => (newsTag === 'ALL' || NTAGS[newsTag].test(n.title + ' ' + n.sum)) && (!q || (n.title + ' ' + n.src).toLowerCase().includes(q)));
-    $('newsList').innerHTML = xs.slice(0, 150).map(n => { const tags = Object.keys(NTAGS).filter(k => NTAGS[k].test(n.title + ' ' + n.sum)).map(k => `<span class="tag">${H(NTL[k])}</span>`).join(''); let t = H(n.title); if (re) t = t.replace(re, '<mark>$1</mark>'); return `<div class="news-item"><time>${new Date(n.t).toLocaleString('en-GB', {month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit'})}</time>${n.url ? `<a href="${H(n.url)}" target="_blank" rel="noopener noreferrer">${t}</a>` : `<span>${t}</span>`}<small>${H(n.src)}${tags}</small></div>`; }).join('') || `<div class="t-empty">${GW.ws && GW.ws.readyState === 1 ? 'خبری مطابق فیلتر نیست.' : 'جریان خبر از آداپتور RSS در Gateway می‌آید و اکنون Gateway متصل نیست. منابع مرجع در ستون کناری در دسترس‌اند.'}</div>`;
+    $('newsList').innerHTML = xs.slice(0, 150).map(n => { const tags = Object.keys(NTAGS).filter(k => NTAGS[k].test(n.title + ' ' + n.sum)).map(k => `<span class="tag">${H(NTL[k])}</span>`).join(''); let t = H(n.title); if (re) t = t.replace(re, '<mark>$1</mark>'); const ni = NEWS.indexOf(n); const trH = (n.tr ? `<div class="news-ai-tr">${H(n.tr)}</div>` : '') + (n.trErr ? `<div class="news-ai-tr err">${H(n.trErr)}</div>` : ''); return `<div class="news-item"><time>${new Date(n.t).toLocaleString('en-GB', {month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit'})}</time>${n.url ? `<a href="${H(n.url)}" target="_blank" rel="noopener noreferrer">${t}</a>` : `<span>${t}</span>`}<small>${H(n.src)}${tags}</small><button class="news-ai" type="button" data-ntrans="${ni}">${n.tr ? 'ترجمهٔ مجدد با AI' : 'ترجمه با AI'}</button>${trH}</div>`; }).join('') || `<div class="t-empty">${GW.ws && GW.ws.readyState === 1 ? 'خبری مطابق فیلتر نیست.' : 'جریان خبر از آداپتور RSS در Gateway می‌آید و اکنون Gateway متصل نیست. منابع مرجع در ستون کناری در دسترس‌اند.'}</div>`;
     if (document.activeElement !== $('kwInput')) $('kwInput').value = CFG.keywords;
   }
   function renderSrcLinks() {
@@ -1521,7 +1585,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function showHelp() {
     $('instDlgT').textContent = 'HELP ⟩ فرمان‌ها و میان‌برها';
-    const rows = [['LMAHDS03 Comdty GP', 'نمودار نماد با تیکر بلومبرگ'], ['LME_3M DES', 'منشأ، کیفیت داده و ورود دستی'], ['WEI / MON', 'مانیتور بازار'], ['CURVE / ARB / SPRD', 'منحنی، آربیتراژ و اسپردها'], ['MRG', 'حاشیهٔ زندهٔ ذوب'], ['ALRT', 'قواعد و دفتر هشدار'], ['ALRT LME_3M < 2750', 'افزودن سریع هشدار (عملگرها: > < XA XB CHG STALE)'], ['N / NEWS', 'جریان خبر'], ['CAL / EVTS', 'تقویم و جلسات'], ['CONN / DQ', 'اتصالات و کیفیت داده'], ['MAP برق  یا  MAP f3', 'رفتن به گره در شبکه'], ['REG · DESK · AUD · EV · LAB · MOD', 'تب‌های تحلیلی نسخهٔ اصلی'], ['SIM ON / SIM OFF', 'شبیه‌سازی برای آزمون رابط'], ['/  یا  Ctrl+K', 'رفتن به خط فرمان'], ['Esc', 'بستن پنجره']];
+    const rows = [['LMAHDS03 Comdty GP', 'نمودار نماد با تیکر بلومبرگ'], ['LME_3M DES', 'منشأ، کیفیت داده و ورود دستی'], ['WEI / MON', 'مانیتور بازار'], ['CURVE / ARB / SPRD', 'منحنی، آربیتراژ و اسپردها'], ['ALRT', 'قواعد و دفتر هشدار'], ['ALRT LME_3M < 2750', 'افزودن سریع هشدار (عملگرها: > < XA XB CHG STALE)'], ['N / NEWS', 'جریان خبر'], ['CAL / EVTS', 'تقویم و جلسات'], ['CONN / DQ', 'اتصالات و کیفیت داده'], ['MAP برق  یا  MAP f3', 'رفتن به گره در شبکه'], ['REG · DESK · AUD · EV · LAB · MOD', 'تب‌های تحلیلی نسخهٔ اصلی'], ['SIM ON / SIM OFF', 'شبیه‌سازی برای آزمون رابط'], ['/  یا  Ctrl+K', 'رفتن به خط فرمان'], ['Esc', 'بستن پنجره']];
     $('instDlgB').innerHTML = `<table class="t-table"><tbody>${rows.map(([a, b]) => `<tr><td class="num"><b>${H(a)}</b></td><td>${H(b)}</td></tr>`).join('')}</tbody></table><p class="t-note">شناسه‌های قابل استفاده: ${A.ALL.map(x => x.id).join(' · ')}</p>`;
     showDlg();
   }
@@ -1553,8 +1617,6 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('change', e => {
     const t = e.target, d = t.dataset || {};
     if (d.arb) { CFG.arb[d.arb] = +t.value || 0; saveCfg(); renderArb(); }
-    if (d.mg) { CFG.mg[d.mg] = +t.value; saveCfg(); renderMargin(); }
-    if (d.mgl) { CFG.mgLinks[d.mgl] = t.value; saveCfg(); renderMargin(); }
     if (d.bbg) { const id = d.bbg; M[id].bbg.t = t.value.trim(); M[id].bbg.user = true; CFG.bbgMap[id] = M[id].bbg.t; saveCfg(); }
     if (t.id === 'gwAuto') { CFG.gwAuto = t.checked; saveCfg(); }
     if (t.id === 'ecbOn') { CFG.ecb = t.checked; saveCfg(); ecbStart(); }
@@ -1576,7 +1638,6 @@ document.addEventListener('DOMContentLoaded', function () {
     $('alCsv').onclick = () => download('alx-alerts.csv', 'time,severity,instrument,title,message,source,ack\n' + ALOG.map(a => [new Date(a.t).toISOString(), a.sev, a.inst || '', a.title, a.msg, a.src || '', String(a.ack)].map(csvCell).join(',')).join('\n'), 'text/csv');
     $('alAdd').onclick = () => { const raw = $('alX').value, x = +raw; if (raw === '' || !Number.isFinite(x)) { toast2('مقدار آستانه را وارد کنید.'); return; } addRule({inst:$('alInst').value, op:$('alOp').value, x, sev:$('alSev').value, note:$('alNote').value}); };
     $('evAdd').onclick = () => { const t = Date.parse($('evDt').value); if (!Number.isFinite(t) || !$('evTitle').value.trim()) { toast2('زمان و عنوان رویداد را وارد کنید.'); return; } EVTS.push({t, title:$('evTitle').value.trim(), rem:+$('evRem').value || 0}); LS.set('alx.events.v2', EVTS); renderEvents(); };
-    $('mgReset').onclick = () => { CFG.mg = Object.fromEntries(Object.entries(MGD).map(([k, o]) => [k, o.v])); CFG.mgLinks = Object.assign({}, DEF.mgLinks); saveCfg(); renderMargin(); };
     $('mnInst').innerHTML = A.CATALOG.map(x => `<option value="${x.id}">${H(x.short)} · ${H(x.label)} (${H(x.unit)})</option>`).join('');
     $('mnAdd').onclick = () => { const raw = $('mnV').value, v = +raw, ts = $('mnTs').value ? Date.parse($('mnTs').value) : Date.now(); if (raw === '' || !Number.isFinite(v)) { $('mnMsg').textContent = 'مقدار عددی لازم است.'; return; } const r = feed({id:$('mnInst').value, v, ts, src:'MANUAL', note:$('mnNote').value || 'ورود دستی', force:true}); $('mnMsg').textContent = r.ok ? `ثبت شد: ${$('mnInst').value} = ${v}` : 'رد شد: ' + r.reason; };
     $('csvIn').onchange = async e => {
@@ -1620,7 +1681,7 @@ document.addEventListener('DOMContentLoaded', function () {
     goTab('live');
     ecbStart(); cuStart(); if (CFG.sim) simSet(true); if (CFG.gwAuto) gwConnect(); else setConn('GW', 'off', 'اتصال خودکار خاموش است');
   }
-  window.ALX_UI = {A, M, GW, S, CFG, feed, runCmd, openInst, selectInst, gwConnect, gwClose, simSet, fireAlert, refreshVisible, getNews:() => NEWS, getAlerts:() => ALOG, getRules:() => RULESU, evalReg:() => A.RULES.map(rule => ({rule, ev:A.evalRule(rule, S)})), _gw:gwHandle, _flush:flush, _toLab:toLab, _augment:augmentRegister};
+  window.ALX_UI = {A, M, GW, S, CFG, feed, runCmd, openInst, selectInst, gwConnect, gwClose, simSet, fireAlert, refreshVisible, getNews:() => NEWS, saveNews:() => LS.set('alx.news.v2', NEWS), renderNews, getAlerts:() => ALOG, getRules:() => RULESU, evalReg:() => A.RULES.map(rule => ({rule, ev:A.evalRule(rule, S)})), _gw:gwHandle, _flush:flush, _toLab:toLab, _augment:augmentRegister};
   boot();
 });
 </script>
@@ -1748,5 +1809,613 @@ async function saveWithFont(blob){if(blob.size>1000000||blob.size<2000)throw Err
 $('fontSave').onclick=async()=>{try{fStatus.textContent='در حال دریافت قلم؛ اطلاعات بازار ارسال نمی‌شود…';let r=await fetch(fontURL,{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('خطا در دریافت قلم');await saveWithFont(await r.blob())}catch(e){fStatus.textContent='امکان ساخت نسخهٔ توکار نبود: '+e.message+' • فایل رسمی Vazirmatn[wght].woff2 را انتخاب کنید.'}};$('fontPick').onchange=async(e)=>{try{let f=e.target.files[0];if(f)await saveWithFont(f)}catch(x){fStatus.textContent=x.message}};
 
 window.onAtlasTheme=function(th,m){$('themeMode').value=m;graphStyles();applyCam()};$('themeMode').value=document.documentElement.dataset.appearance||'system';$('themeMode').onchange=()=>window.setAtlasAppearance($('themeMode').value);
-</script><script src="/vendor/cytoscape.min.js"></script><script src="/live-graph.js"></script><script src="/recharts-metalcharts.js"></script>
+</script><style id="alx-ai-css">
+#alxAIFab{position:fixed;left:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:var(--accent);color:var(--accentfg);font:600 13px Vazirmatn,Atlas,Tahoma,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.34);cursor:pointer;direction:rtl;transition:transform .15s,box-shadow .15s}
+#alxAIFab:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.44)}
+#alxAIFab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#alxAIFab svg{width:18px;height:18px;flex:0 0 auto}
+#alxAIFab .alxai-dot{width:8px;height:8px;border-radius:50%;background:#39d98a;box-shadow:0 0 0 3px rgba(57,217,138,.22)}
+#alxAIPanel{position:fixed;left:18px;bottom:82px;z-index:81;width:min(430px,calc(100vw - 24px));height:min(650px,calc(100vh - 104px));display:flex;flex-direction:column;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:hidden;direction:rtl;font-family:Vazirmatn,Atlas,Tahoma,sans-serif;font-size:13px;line-height:1.8}
+#alxAIPanel[hidden]{display:none!important}
+#alxAIPanel button{font-family:inherit}
+#alxAIPanel .alxai-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(127,131,140,.16),transparent)}
+#alxAIPanel .alxai-title{display:flex;align-items:center;gap:9px;min-width:0}
+#alxAIPanel .alxai-logo{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accentfg);font:700 12px var(--mono,monospace);flex:0 0 auto}
+#alxAIPanel .alxai-title b{display:block;font-size:13.5px;line-height:1.5}
+#alxAIPanel .alxai-title small{display:block;color:var(--muted);font-size:10.5px;line-height:1.5}
+#alxAIPanel #alxAIMin{width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font-size:18px;line-height:1;cursor:pointer}
+#alxAIPanel .alxai-modes{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);flex-wrap:wrap}
+#alxAIPanel .alxai-modes button{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:600;cursor:pointer}
+#alxAIPanel .alxai-modes button:hover{color:var(--text);background:rgba(127,131,140,.12)}
+#alxAIPanel .alxai-modes button.on{background:var(--accent);color:var(--accentfg);border-color:var(--accent)}
+#alxAIPanel .alxai-quick{display:flex;flex-wrap:wrap;gap:5px;padding:8px 10px 0}
+#alxAIPanel .alxai-quick button{border:1px dashed var(--line);background:rgba(127,131,140,.08);color:var(--text);border-radius:999px;padding:4px 10px;font-size:11px;cursor:pointer;text-align:right}
+#alxAIPanel .alxai-quick button:hover{border-color:var(--accent);color:var(--accent)}
+#alxAIPanel .alxai-msgs{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin}
+#alxAIPanel .alxai-msg{max-width:92%;display:flex;flex-direction:column;gap:2px}
+#alxAIPanel .alxai-msg.user{align-self:flex-start;align-items:flex-start}
+#alxAIPanel .alxai-msg.assistant{align-self:flex-end;align-items:flex-end}
+#alxAIPanel .alxai-bb{padding:8px 11px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:12.5px;line-height:1.9;overflow-wrap:anywhere;white-space:normal}
+#alxAIPanel .alxai-msg.user .alxai-bb{background:var(--accent);color:var(--accentfg);border-color:var(--accent)}
+#alxAIPanel .alxai-msg.error .alxai-bb{border-color:#c8433a;background:rgba(200,67,58,.12)}
+#alxAIPanel .alxai-bb pre{background:rgba(0,0,0,.18);padding:7px 9px;border-radius:7px;overflow:auto;direction:ltr;text-align:left;margin:4px 0;font:11px/1.6 var(--mono,monospace)}
+#alxAIPanel .alxai-bb code{font:11px var(--mono,monospace);background:rgba(127,131,140,.2);padding:0 4px;border-radius:4px;direction:ltr;display:inline-block}
+#alxAIPanel .alxai-meta{font-size:9.5px;color:var(--muted);padding:0 4px}
+#alxAIPanel .alxai-typing{align-self:flex-end;display:flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--muted);font-size:11.5px}
+#alxAIPanel .alxai-typing i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block;animation:alxaiBlink 1.1s infinite}
+#alxAIPanel .alxai-typing i:nth-child(2){animation-delay:.18s}
+#alxAIPanel .alxai-typing i:nth-child(3){animation-delay:.36s}
+@keyframes alxaiBlink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#alxAIPanel .alxai-empty{color:var(--muted);font-size:11.5px;padding:14px;text-align:center;border:1px dashed var(--line);border-radius:10px;line-height:2}
+#alxAIPanel .alxai-form{display:flex;gap:6px;padding:9px 10px;border-top:1px solid var(--line);background:var(--panel2);align-items:flex-end}
+#alxAIPanel #alxAIInput{flex:1;min-height:40px;max-height:120px;resize:vertical;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:7px 10px;font:12.5px/1.8 Vazirmatn,Atlas,Tahoma,sans-serif}
+#alxAIPanel #alxAISend{width:40px;height:40px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accentfg);font-size:18px;font-weight:700;cursor:pointer;line-height:1;flex:0 0 auto}
+#alxAIPanel #alxAISend:disabled{opacity:.45;cursor:default}
+#alxAIPanel .alxai-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 12px 7px;border-top:1px solid var(--line);color:var(--muted);font-size:9.5px}
+#alxAIPanel .alxai-foot button{border:0;background:none;color:var(--muted);font-size:9.5px;text-decoration:underline;cursor:pointer;padding:0}
+.news-ai{display:inline-block;margin-inline-start:6px;margin-top:3px;border:1px solid var(--line);background:rgba(127,131,140,.1);color:var(--muted);border-radius:999px;padding:1px 8px;font-size:10px;cursor:pointer}
+.news-ai:hover{border-color:var(--accent);color:var(--accent)}
+.news-ai:disabled{opacity:.6;cursor:default}
+.news-ai-tr{margin-top:5px;padding:6px 9px;border-inline-start:3px solid var(--accent);border-radius:4px;background:rgba(127,131,140,.08);font-size:11.5px;line-height:1.9;color:var(--text)}
+.news-ai-tr.err{border-inline-start-color:#c8433a;color:#c8433a}
+@media(max-width:560px){#alxAIPanel{left:8px;right:8px;width:auto;bottom:76px;height:min(70vh,620px)}#alxAIFab{left:10px;bottom:12px}}
+</style>
+<button id="alxAIFab" type="button" title="دستیار هوشمند بازار آلومینیوم (Ctrl+J)" aria-controls="alxAIPanel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+  <span>دستیار هوشمند</span>
+  <i class="alxai-dot" id="alxAIDot" title="وضعیت سرویس AI"></i>
+</button>
+<aside id="alxAIPanel" hidden role="dialog" aria-modal="false" aria-label="دستیار هوشمند بازار آلومینیوم">
+  <div class="alxai-head">
+    <div class="alxai-title"><span class="alxai-logo">AI</span><div><b>دستیار هوشمند بازار آلومینیوم</b><small id="alxAIStatus">در حال بررسی وضعیت…</small></div></div>
+    <button id="alxAIMin" type="button" title="بستن" aria-label="بستن دستیار">×</button>
+  </div>
+  <nav class="alxai-modes" role="tablist">
+    <button type="button" data-alxaimode="chat" class="on">گفتگو</button>
+    <button type="button" data-alxaimode="analyze">تحلیل داده</button>
+    <button type="button" data-alxaimode="explain">توضیح یکپارچه</button>
+    <button type="button" data-alxaimode="translate">ترجمه خبر</button>
+  </nav>
+  <div class="alxai-quick" id="alxAIQuick"></div>
+  <div class="alxai-msgs" id="alxAIMsgs" aria-live="polite"></div>
+  <form class="alxai-form" id="alxAIForm">
+    <textarea id="alxAIInput" rows="2" placeholder="پرسش خود را بنویسید…"></textarea>
+    <button id="alxAISend" type="submit" title="ارسال" aria-label="ارسال">↑</button>
+  </form>
+  <div class="alxai-foot"><span>داده‌های زندهٔ ترمینال خودکار به مدل داده می‌شود</span><button id="alxAIClear" type="button">پاک‌کردن گفتگو</button></div>
+</aside>
+<script id="alx-ai-js">
+(function () {
+  'use strict';
+  var MODES = {
+    chat: {label: 'گفتگو', ph: 'پرسش خود را بنویسید… (Enter برای ارسال، Shift+Enter خط تازه)', quick: [
+      {label: 'خلاصهٔ بازار امروز', text: 'خلاصهٔ وضعیت فعلی بازار آلومینیوم را بگو: قیمت‌های کلیدی، تغییرهای مهم و مهم‌ترین خبرها.'},
+      {label: 'محرک‌های قیمت', text: 'مهم‌ترین محرک‌های فعلی قیمت آلومینیوم در LME و شانگهای چیست؟'},
+      {label: 'ریسک صنعت ایران', text: 'ریسک‌های پیش روی صنعت آلومینیوم ایران و حاشیهٔ ذوب چه هستند؟'}
+    ]},
+    analyze: {label: 'تحلیل داده', ph: 'موضوع تحلیل را بنویسید یا یکی از پیشنهادها را بزنید…', quick: [
+      {label: 'تحلیل کامل داده‌ها', text: 'داده‌های زندهٔ ترمینال را کامل تحلیل کن: روند قیمت‌ها، آلومینا، موجودی‌ها، نرخ ارز و ارتباط آن‌ها با هم.'},
+      {label: 'بیشترین تغییرها', text: 'کدام شاخص‌ها بیشترین تغییر ۷ و ۳۰ روزه را دارند و چه عواملی پشت آن‌هاست؟'},
+      {label: 'آلومینیوم و نرخ ارز', text: 'رابطهٔ قیمت آلومینیوم با نرخ ارز و انرژی را با داده‌های موجود تحلیل کن.'}
+    ]},
+    explain: {label: 'توضیح یکپارچه', ph: 'درخواست خود را بنویسید یا «تولید توضیح یکپارچه» را بزنید…', quick: [
+      {label: 'تولید توضیح یکپارچه', text: 'وضعیت فعلی بازار آلومینیوم را به‌صورت یکپارچه توضیح بده: تصویر کلی قیمت‌ها و تغییرها، وضعیت آلومینا، موجودی‌ها، نرخ ارز، پیوند با خبرها و ریسک‌های مهم در یک روایت منسجم.'}
+    ]},
+    translate: {label: 'ترجمه خبر', ph: 'متن خبر (انگلیسی یا فارسی) را اینجا بچسبانید تا به فارسی روان ترجمه شود…', quick: []}
+  };
+  var STORE_KEY = 'alx.ai.chat.v1';
+  var AIX = {mode: 'chat', busy: false, msgs: [], status: null};
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* quota */ } }
+  function fmt(text) {
+    var s = esc(text);
+    s = s.replace(/```([\s\S]*?)```/g, function (_, c) { return '<pre><code>' + c.replace(/^\w*\n/, '') + '</code></pre>'; });
+    s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+    s = s.replace(/^#{1,4}\s+(.+)$/gm, '<b>$1</b>');
+    s = s.replace(/^\s*[-•]\s+/gm, '• ');
+    return s.replace(/\n/g, '<br>');
+  }
+  function modeLabel(m) { return (MODES[m] && MODES[m].label) || m; }
+  function scrollBottom() { var el = $('alxAIMsgs'); if (el) el.scrollTop = el.scrollHeight; }
+  function save() {
+    AIX.msgs = AIX.msgs.slice(-40);
+    lsSet(STORE_KEY, AIX.msgs);
+  }
+  function renderMsgs() {
+    var box = $('alxAIMsgs'); if (!box) return;
+    if (!AIX.msgs.length) {
+      box.innerHTML = '<div class="alxai-empty">سلام! من دستیار هوشمند بازار آلومینیوم هستم.<br>می‌توانم داده‌های زندهٔ ترمینال را تحلیل کنم، خبرها را ترجمه کنم و وضعیت بازار را یکپارچه توضیح دهم.</div>';
+    } else {
+      box.innerHTML = AIX.msgs.map(function (m) {
+        var cls = (m.role === 'assistant' ? 'assistant' : 'user') + (m.error ? ' error' : '');
+        return '<div class="alxai-msg ' + cls + '"><div class="alxai-bb">' + fmt(m.content) + '</div><div class="alxai-meta">' + (m.role === 'assistant' ? 'دستیار AI · ' : 'شما · ') + esc(modeLabel(m.mode)) + '</div></div>';
+      }).join('');
+    }
+    if (AIX.busy) {
+      var tip = document.createElement('div');
+      tip.className = 'alxai-typing'; tip.id = 'alxAITyping';
+      tip.innerHTML = '<i></i><i></i><i></i><span>در حال اندیشیدن…</span>';
+      box.appendChild(tip);
+    }
+    scrollBottom();
+  }
+  function setBusy(v) {
+    AIX.busy = v;
+    var btn = $('alxAISend'), inp = $('alxAIInput'), st = $('alxAIStatus');
+    if (btn) btn.disabled = v;
+    if (inp) inp.disabled = v;
+    if (st && AIX.status && AIX.status.configured) st.textContent = (AIX.status.model || 'AI') + (v ? ' · در حال پاسخ…' : ' · آماده');
+    renderMsgs();
+  }
+  function push(m) { AIX.msgs.push(m); }
+  function renderQuick() {
+    var box = $('alxAIQuick'); if (!box) return;
+    var qs = (MODES[AIX.mode] || {}).quick || [];
+    box.innerHTML = qs.map(function (q, i) { return '<button type="button" data-alxaiq="' + i + '">' + esc(q.label) + '</button>'; }).join('');
+    box.style.display = qs.length ? '' : 'none';
+  }
+  function setMode(mode) {
+    if (!MODES[mode]) return;
+    AIX.mode = mode;
+    document.querySelectorAll('[data-alxaimode]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-alxaimode') === mode); });
+    var inp = $('alxAIInput'); if (inp) inp.placeholder = MODES[mode].ph;
+    renderQuick();
+    if (inp) inp.focus();
+  }
+  function aiOpen(open) {
+    var p = $('alxAIPanel'), f = $('alxAIFab');
+    if (!p) return;
+    p.hidden = !open;
+    if (f) f.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { renderMsgs(); var inp = $('alxAIInput'); if (inp && !AIX.busy) inp.focus(); }
+  }
+  async function send(raw) {
+    var inp = $('alxAIInput');
+    var text = String(raw == null ? (inp ? inp.value : '') : raw).trim();
+    if (!text || AIX.busy) return;
+    if (AIX.status && AIX.status.configured === false) {
+      push({role: 'assistant', content: 'کلید سرویس هوش مصنوعی روی سرور تنظیم نشده است. مقدار ALX_AI_KEY را روی سرور یا محیط Worker قرار دهید.', error: true, mode: AIX.mode});
+      save(); renderMsgs(); return;
+    }
+    var mode = AIX.mode;
+    var hist = [];
+    if (mode !== 'translate') {
+      hist = AIX.msgs.filter(function (m) { return m.mode !== 'translate' && !m.error && (m.role === 'user' || m.role === 'assistant'); }).slice(-10).map(function (m) { return {role: m.role, content: m.content}; });
+      hist.push({role: 'user', content: text});
+    }
+    push({role: 'user', content: text, mode: mode});
+    if (inp) inp.value = '';
+    setBusy(true);
+    var payload = mode === 'translate' ? {mode: 'translate', text: text} : {mode: mode, messages: hist};
+    try {
+      var r = await fetch('/api/ai/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+      var j = null; try { j = await r.json(); } catch (e) { j = null; }
+      if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || ('HTTP ' + r.status));
+      push({role: 'assistant', content: j.text, mode: mode});
+    } catch (e) {
+      push({role: 'assistant', content: 'خطا در پاسخ دستیار: ' + (e && e.message ? e.message : String(e)), mode: mode, error: true});
+    }
+    setBusy(false);
+    save();
+    renderMsgs();
+  }
+  async function loadStatus() {
+    var st = $('alxAIStatus'), dot = $('alxAIDot');
+    try {
+      var r = await fetch('/api/ai/status', {cache: 'no-store'});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var j = await r.json();
+      AIX.status = j;
+      if (j && j.configured) {
+        if (st) st.textContent = (j.model || 'AI') + ' · آماده';
+        if (dot) dot.title = 'سرویس AI آماده است';
+      } else {
+        if (st) st.textContent = 'کلید AI تنظیم نشده است';
+        if (dot) { dot.style.background = '#c8433a'; dot.title = 'کلید AI تنظیم نشده است'; }
+      }
+    } catch (e) {
+      AIX.status = {configured: false};
+      if (st) st.textContent = 'سرور AI در دسترس نیست';
+      if (dot) { dot.style.background = '#c8433a'; dot.title = 'سرور AI در دسترس نیست'; }
+    }
+  }
+  function init() {
+    AIX.msgs = lsGet(STORE_KEY, []);
+    if (!Array.isArray(AIX.msgs)) AIX.msgs = [];
+    AIX.msgs = AIX.msgs.filter(function (m) { return m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string'; });
+    renderQuick(); renderMsgs(); loadStatus();
+    var fab = $('alxAIFab'), panel = $('alxAIPanel');
+    if (fab) fab.addEventListener('click', function () { aiOpen(panel.hidden); });
+    var min = $('alxAIMin'); if (min) min.addEventListener('click', function () { aiOpen(false); });
+    document.querySelectorAll('[data-alxaimode]').forEach(function (b) {
+      b.addEventListener('click', function () { setMode(b.getAttribute('data-alxaimode')); });
+    });
+    var quick = $('alxAIQuick');
+    if (quick) quick.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-alxaiq]'); if (!b) return;
+      var qs = (MODES[AIX.mode] || {}).quick || [];
+      var q = qs[parseInt(b.getAttribute('data-alxaiq'), 10)];
+      if (q) send(q.text);
+    });
+    var form = $('alxAIForm');
+    if (form) form.addEventListener('submit', function (ev) { ev.preventDefault(); send(); });
+    var inp = $('alxAIInput');
+    if (inp) inp.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); send(); }
+    });
+    var clear = $('alxAIClear');
+    if (clear) clear.addEventListener('click', function () {
+      AIX.msgs = []; save(); renderMsgs();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && panel && !panel.hidden) aiOpen(false);
+      if ((ev.ctrlKey || ev.metaKey) && String(ev.key).toLowerCase() === 'j') { ev.preventDefault(); if (panel) aiOpen(panel.hidden); }
+    });
+    document.addEventListener('click', async function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-ntrans]') : null;
+      if (!b) return;
+      ev.preventDefault();
+      if (b.disabled) return;
+      var ui = window.ALX_UI; if (!ui || typeof ui.getNews !== 'function') return;
+      var items = ui.getNews();
+      var n = items[parseInt(b.getAttribute('data-ntrans'), 10)];
+      if (!n) return;
+      var text = String(n.title || '') + (n.sum ? '\n' + n.sum : '');
+      if (!text.trim()) return;
+      n.trErr = '';
+      b.disabled = true; b.textContent = 'در حال ترجمه…';
+      try {
+        var r = await fetch('/api/ai/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({mode: 'translate', text: text})});
+        var j = null; try { j = await r.json(); } catch (e) { j = null; }
+        if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || ('HTTP ' + r.status));
+        n.tr = j.text;
+      } catch (e) {
+        n.trErr = 'ترجمه ناموفق: ' + (e && e.message ? e.message : String(e));
+      }
+      if (typeof ui.saveNews === 'function') ui.saveNews();
+      if (typeof ui.renderNews === 'function') ui.renderNews();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<script id="alx-focus-js">
+
+  // ---------- focused market panel (terminal page)
+  const ALXF = {timer: 0, busy: false, data: null, sel: null};
+  const ALX_COLORS = ['#39b6ff', '#f5a524'];
+  function alxFmt(n) {
+    if (n === null || n === undefined || !isFinite(n)) return '—';
+    const a = Math.abs(n);
+    const d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 1 ? 2 : 3;
+    return Number(n).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+  }
+  function alxSpark(points, color) {
+    const w = 118, h = 26, pad = 2;
+    if (!points || points.length < 2) return '<span class="fl" style="font-size:10px">داده کم</span>';
+    const vs = points.map(p => +p[1]);
+    const mn = Math.min(...vs), mx = Math.max(...vs), sp = mx - mn || 1;
+    const step = (w - pad * 2) / (points.length - 1);
+    const pts = vs.map((v, i) => [pad + i * step, h - pad - ((v - mn) / sp) * (h - pad * 2)]);
+    const line = pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+    const area = pad + ',' + (h - pad) + ' ' + line + ' ' + pts[pts.length - 1][0].toFixed(1) + ',' + (h - pad);
+    return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' +
+      '<polygon points="' + area + '" fill="' + color + '" opacity="0.12"></polygon>' +
+      '<polyline points="' + line + '" fill="none" stroke="' + color + '" stroke-width="1.4"></polyline></svg>';
+  }
+  function alxPct(row, win) {
+    const pct = win === 7 ? row.change7 : row.change30;
+    const del = win === 7 ? row.delta7 : row.delta30;
+    if (pct === null || pct === undefined) return '<span class="fl">—</span>';
+    const cls = (row.unit === '%' ? del : pct) > 0 ? 'up' : (row.unit === '%' ? del : pct) < 0 ? 'dn' : 'fl';
+    const txt = row.unit === '%' ? (del > 0 ? '+' : '') + Number(del).toFixed(3) + ' ص' : (pct > 0 ? '+' : '') + pct + '٪';
+    return '<span class="' + cls + '">' + txt + '</span>';
+  }
+  function alxRender(j) {
+    ALXF.data = j;
+    const tb = document.getElementById('alxTb'), rank = document.getElementById('alxRank');
+    if (!tb || !rank) return;
+    const rows = j.rows || [];
+    let html = '';
+    for (const r of rows) {
+      const c7 = (r.change7 || 0) >= 0 ? '#0f8a5f' : '#c0392b';
+      const c30 = (r.change30 || 0) >= 0 ? '#0f8a5f' : '#c0392b';
+      if (r.status !== 'ok') {
+        html += '<tr class="off"><td>' + r.label + '<span class="sr">' + r.sub + '</span></td>' +
+          '<td colspan="5" class="fl">' + r.note + '</td></tr>';
+        continue;
+      }
+      const bidask = (r.bid && r.ask) ? '<span class="sr">خرید ' + alxFmt(r.bid) + ' / فروش ' + alxFmt(r.ask) + '</span>' : '';
+      html += '<tr><td>' + r.label + '<span class="sr">' + r.sub + '</span>' +
+        '<button class="big" type="button" data-k="' + r.key + '" title="نمودار بزرگ ۳۰ روزه">نمای بزرگ ↗</button></td>' +
+        '<td class="v">' + alxFmt(r.latest) + '<span class="u">' + r.unit + '</span>' + bidask +
+        '<span class="sr">' + (r.src || '') + (r.asOf ? ' · ' + String(r.asOf).slice(0, 16).replace('T', ' ') : '') + '</span></td>' +
+        '<td class="d s7">' + alxPct(r, 7) + '</td>' +
+        '<td class="d s30">' + alxPct(r, 30) + '</td>' +
+        '<td class="s7 sp" data-k="' + r.key + '">' + alxSpark(r.series7, c7) + '</td>' +
+        '<td class="s30 sp" data-k="' + r.key + '">' + alxSpark(r.series30, c30) + '</td></tr>';
+      if (r.extra && r.extra.latest !== null) {
+        html += '<tr class="sub"><td>↳ ' + r.extra.label + '</td>' +
+          '<td class="v">' + alxFmt(r.extra.latest) + '<span class="u">' + r.extra.unit + '</span>' +
+          '<span class="sr">' + (r.extra.src || '') + '</span></td>' +
+          '<td class="d s7">' + alxPct({unit: r.extra.unit, change7: r.extra.change7, delta7: r.extra.delta7}, 7) + '</td>' +
+          '<td class="d s30">' + alxPct({unit: r.extra.unit, change30: r.extra.change30, delta30: r.extra.delta30}, 30) + '</td>' +
+          '<td class="s7"></td><td class="s30">' + alxSpark(r.extra.series30, '#6b7280') + '</td></tr>';
+      }
+    }
+    tb.innerHTML = html;
+    const rk = (j.ranking || []).slice(0, 8);
+    const max = rk.reduce((m, x) => Math.max(m, Math.abs(x.change30 || 0)), 1);
+    rank.innerHTML = rk.map(x => {
+      const v = x.change30 || 0;
+      const w = Math.max(4, Math.round((Math.abs(v) / max) * 100));
+      return '<div class="rk"><b>' + x.label + '</b><span class="' + (v >= 0 ? 'up' : 'dn') + '">۳۰ روزه: ' +
+        (v > 0 ? '+' : '') + v + '٪</span><span class="bar"><i class="' + (v < 0 ? 'dn' : '') + '" style="width:' + w + '%"></i></span></div>';
+    }).join('') || '<span class="fl" style="font-size:11px">داده کافی برای مقایسهٔ روند نیست.</span>';
+    const u = document.getElementById('alxUpd');
+    if (u) u.textContent = 'به‌روزرسانی: ' + new Date().toLocaleTimeString('en-GB');
+    const n = document.getElementById('alxFnote');
+    if (n) n.innerHTML = 'بازهٔ مقایسه: ' + j.window.from + ' تا ' + j.window.to + ' · ' + rows.filter(r => r.status === 'ok').length + ' ردیف متصل از ' + rows.length + ' ردیف درخواستی · منبع‌های بدون دسترسی رایگان با برچسب خاکستری نشان داده می‌شوند.';
+    if (ALXF.sel) alxBigRender();
+  }
+  // ---------- large 30-day view + two-indicator comparison
+  function alxRows() { return (ALXF.data && ALXF.data.rows) ? ALXF.data.rows : []; }
+  function alxFind(k) { return alxRows().filter(r => r.key === k)[0] || null; }
+  function alxSeriesOf(r, win) {
+    if (!r || r.status !== 'ok') return [];
+    return (win === 7 ? (r.series7 || []) : (r.series30 || [])).map(p => [String(p[0]), +p[1]]);
+  }
+  function alxChart(list, opts) {
+    const W = 900, H = opts.h || 320, L = 60, R = 70, T = 16, B = 30;
+    const norm = !!opts.norm;
+    const prepped = list.map(s => {
+      const pts = (s.pts || []).filter(p => isFinite(+p[1]));
+      const base = pts.length ? +pts[0][1] : 0;
+      return {
+        label: s.label, unit: s.unit, color: s.color, pts: pts, base: base,
+        vals: pts.map(p => norm ? (base ? ((+p[1] / base) - 1) * 100 : 0) : +p[1]),
+        rawLast: pts.length ? +pts[pts.length - 1][1] : null,
+      };
+    }).filter(s => s.pts.length > 1);
+    if (prepped.length === 0) return '<div class="note" style="padding:10px 12px">دادهٔ کافی برای نمودار در این بازه نیست.</div>';
+    let t0 = Infinity, t1 = -Infinity;
+    const all = [];
+    for (const s of prepped) {
+      for (let i = 0; i < s.pts.length; i++) {
+        const t = Date.parse(s.pts[i][0]);
+        if (isFinite(t)) { if (t < t0) t0 = t; if (t > t1) t1 = t; }
+        all.push(s.vals[i]);
+      }
+    }
+    if (!isFinite(t0) || !isFinite(t1) || !(t1 > t0)) { t0 = Date.now() - 86400000; t1 = Date.now(); }
+    let mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
+    if (!isFinite(mn) || !isFinite(mx)) { mn = 0; mx = 1; }
+    if (mx === mn) { mx += 1; mn -= 1; }
+    const padY = (mx - mn) * 0.12;
+    mn -= padY; mx += padY;
+    const X = t => L + ((t - t0) / (t1 - t0)) * (W - L - R);
+    const Y = v => T + (1 - (v - mn) / (mx - mn)) * (H - T - B);
+    const g = [];
+    for (let i = 0; i <= 4; i++) {
+      const v = mn + (mx - mn) * (i / 4), y = Y(v);
+      g.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" stroke="rgba(127,131,140,.26)" stroke-width="1"></line>');
+      g.push('<text x="' + (L - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#9aa0aa">' + (norm ? (v > 0 ? '+' : '') + v.toFixed(1) + '٪' : alxFmt(v)) + '</text>');
+    }
+    if (norm && mn < 0 && mx > 0) {
+      g.push('<line x1="' + L + '" y1="' + Y(0).toFixed(1) + '" x2="' + (W - R) + '" y2="' + Y(0).toFixed(1) + '" stroke="rgba(127,131,140,.65)" stroke-width="1" stroke-dasharray="4 4"></line>');
+    }
+    for (let i = 0; i <= 3; i++) {
+      const t = t0 + (t1 - t0) * (i / 3), x = X(t);
+      const d = new Date(t).toISOString().slice(5, 10).split('-').join('/');
+      g.push('<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + (i === 0 ? 'start' : i === 3 ? 'end' : 'middle') + '" font-size="10" fill="#9aa0aa">' + d + '</text>');
+    }
+    for (const s of prepped) {
+      const xy = s.pts.map((p, i) => [X(Date.parse(p[0])), Y(s.vals[i])]).filter(q => isFinite(q[0]) && isFinite(q[1]));
+      if (xy.length < 2) continue;
+      const line = xy.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+      if (prepped.length === 1) {
+        g.push('<polygon points="' + L + ',' + Y(mn).toFixed(1) + ' ' + line + ' ' + xy[xy.length - 1][0].toFixed(1) + ',' + Y(mn).toFixed(1) + '" fill="' + s.color + '" opacity="0.10"></polygon>');
+      }
+      g.push('<polyline points="' + line + '" fill="none" stroke="' + s.color + '" stroke-width="2" stroke-linejoin="round"></polyline>');
+      const end = xy[xy.length - 1], lastV = s.vals[s.vals.length - 1];
+      g.push('<circle cx="' + end[0].toFixed(1) + '" cy="' + end[1].toFixed(1) + '" r="3.2" fill="' + s.color + '"></circle>');
+      g.push('<text x="' + (end[0] + 7).toFixed(1) + '" y="' + (end[1] + 3.6).toFixed(1) + '" font-size="10.5" fill="' + s.color + '">' + (norm ? (lastV > 0 ? '+' : '') + lastV.toFixed(1) + '٪' : alxFmt(s.rawLast)) + '</text>');
+    }
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + (opts.title || 'نمودار') + '">' + g.join('') + '</svg>';
+  }
+  function alxBigRender() {
+    const c = document.getElementById('alxBigC'), l = document.getElementById('alxBigL'), t = document.getElementById('alxBigT'), n = document.getElementById('alxBigN');
+    if (!c || !ALXF.sel) return;
+    const a = alxFind(ALXF.sel.key);
+    if (!a) { c.innerHTML = '<div class="note" style="padding:10px 12px">این شاخص دیگر در داده‌ها نیست.</div>'; return; }
+    const win = ALXF.sel.win === 7 ? 7 : 30;
+    const list = [{label: a.label, unit: a.unit, color: ALX_COLORS[0], pts: alxSeriesOf(a, win)}];
+    let b = null;
+    if (ALXF.sel.cmp) { b = alxFind(ALXF.sel.cmp); if (b && b.key === a.key) b = null; }
+    if (b) list.push({label: b.label, unit: b.unit, color: ALX_COLORS[1], pts: alxSeriesOf(b, win)});
+    const cmp = list.length > 1;
+    if (t) t.textContent = a.label + (cmp ? ' ⟩ مقایسه با ' + b.label : '');
+    c.innerHTML = alxChart(list, {norm: cmp, title: a.label, h: 330});
+    const pctOf = r => win === 7 ? r.change7 : r.change30;
+    l.innerHTML = list.map((s, i) => {
+      const r = i === 0 ? a : b;
+      const v = pctOf(r || {});
+      const dv = win === 7 ? (r ? r.delta7 : null) : (r ? r.delta30 : null);
+      const pv = s.unit === '%' ? dv : v;
+      const cls = (pv === null || pv === undefined) ? '' : (pv >= 0 ? 'up' : 'dn');
+      const show = (pv === null || pv === undefined) ? '—' : (pv > 0 ? '+' : '') + (s.unit === '%' ? Number(pv).toFixed(3) + ' ص' : pv + '٪');
+      return '<div class="lg"><i style="background:' + s.color + '"></i><b>' + s.label + '</b>' +
+        '<small>' + s.pts.length + ' نقطه · آخرین ' + alxFmt(r ? r.latest : null) + ' ' + s.unit + '</small>' +
+        '<small>تغییر ' + win + ' روزه: <span class="' + cls + '">' + show + '</span></small>' +
+        '<small>' + ((r && r.src) || '—') + '</small></div>';
+    }).join('');
+    if (n) n.innerHTML = cmp
+      ? 'دو شاخص واحدهای مختلف دارند، پس هر سری به درصد تغییر از آغاز بازه تبدیل شده است تا روی یک نمودار دیده شود. خط‌چین، نقطهٔ صفر است.'
+      : 'محور افقی تاریخ و محور عمودی مقدار همان شاخص است. با انتخاب «مقایسه با» می‌توانید شاخص دومی را روی همین نمودار بیاورید.';
+  }
+  function alxCloseBig() {
+    const m = document.getElementById('alxBig');
+    if (m) m.hidden = true;
+    ALXF.sel = null;
+    document.removeEventListener('keydown', alxKey);
+  }
+  function alxKey(e) { if (e.key === 'Escape') alxCloseBig(); }
+  function alxOpenBig(key) {
+    const m = document.getElementById('alxBig');
+    if (!m) return;
+    const a = alxFind(key);
+    if (!a || a.status !== 'ok') return;
+    ALXF.sel = {key: key, cmp: '', win: 30};
+    const cs = document.getElementById('alxCmp');
+    if (cs) {
+      cs.innerHTML = '<option value="">— بدون مقایسه —</option>' + alxRows()
+        .filter(r => r.status === 'ok' && r.key !== key)
+        .map(r => '<option value="' + r.key + '">' + r.label + '</option>').join('');
+      cs.value = '';
+    }
+    const w = document.getElementById('alxWin');
+    if (w) w.value = '30';
+    m.hidden = false;
+    alxBigRender();
+    document.addEventListener('keydown', alxKey);
+  }
+  async function alxPull() {
+    if (ALXF.busy) return;
+    ALXF.busy = true;
+    try {
+      const r = await fetch('/api/focus', {cache: 'no-store'});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      alxRender(await r.json());
+    } catch (e) {
+      const tb = document.getElementById('alxTb');
+      if (tb) tb.innerHTML = '<tr><td colspan="6" class="fl">دریافت داده ناموفق: ' + e.message + '</td></tr>';
+    } finally { ALXF.busy = false; }
+  }
+  function alxPanels(show) {
+    const live = document.getElementById('live');
+    if (!live) return;
+    for (const el of Array.from(live.children)) {
+      if (el.id === 'alxF' || el.id === 'alxBig') continue;
+      el.style.display = show ? '' : 'none';
+    }
+    const tape = document.getElementById('tape');
+    if (tape) tape.style.display = show ? '' : 'none';
+    if (show) window.dispatchEvent(new Event('resize'));
+  }
+  function alxStart() {
+    const all = document.getElementById('alxAll');
+    if (all) { all.checked = false; all.addEventListener('change', () => alxPanels(all.checked)); }
+    const btn = document.getElementById('alxR');
+    if (btn) btn.addEventListener('click', () => { void alxPull(); });
+    const tb = document.getElementById('alxTb');
+    if (tb) tb.addEventListener('click', ev => {
+      const el = ev.target.closest('[data-k]');
+      if (el) alxOpenBig(el.getAttribute('data-k'));
+    });
+    const m = document.getElementById('alxBig');
+    if (m) {
+      m.addEventListener('click', ev => { if (ev.target === m) alxCloseBig(); });
+      const bx = document.getElementById('alxBigX');
+      if (bx) bx.addEventListener('click', alxCloseBig);
+      const w = document.getElementById('alxWin');
+      if (w) w.addEventListener('change', () => { if (ALXF.sel) { ALXF.sel.win = w.value === '7' ? 7 : 30; alxBigRender(); } });
+      const cs = document.getElementById('alxCmp');
+      if (cs) cs.addEventListener('change', () => { if (ALXF.sel) { ALXF.sel.cmp = cs.value; alxBigRender(); } });
+    }
+    alxPanels(false);
+    void alxPull();
+    ALXF.timer = setInterval(() => { void alxPull(); }, 60000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', alxStart); else alxStart();
+
+</script>
+<script>
+(function(){
+  const CN = {data:null, busy:false};
+  const cnEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const cnNum = n => n == null || !isFinite(n) ? '—' : Number(n).toLocaleString('en-US', {maximumFractionDigits: 2});
+  const cnBadge = ok => ok ? '<span class="cn-ok">تأیید ۲+ منبع</span>' : '<span class="cn-unk">تأیید نشد</span>';
+  function cnSourceList(row){
+    const src = row.sources || [];
+    return src.map(s => {
+      const extra = s.value != null && row.value != null && Math.abs(s.value - row.value) > 0.005
+        ? ' <span class="sv">(' + cnNum(s.value) + ')</span>' : '';
+      return '<a href="' + cnEsc(s.url) + '" target="_blank" rel="noopener noreferrer" title="' + cnEsc(s.name) + '">' + cnEsc(s.domain) + '</a>' + extra;
+    }).join(' ');
+  }
+  function cnTable(rows){
+    let h = '<table class="t-table"><thead><tr><th>شرکت</th><th>محصول / محدوده</th><th>قیمت</th><th>منابع تأییدکننده</th></tr></thead><tbody>';
+    for (const r of rows) {
+      h += '<tr><td class="sym"><b>' + cnEsc(r.company) + '</b><small>' + cnEsc(r.companyFa || '') + '</small></td>' +
+        '<td>' + cnEsc(r.product) + '<span class="cn-sub">' + cnEsc(r.scope || '') + (r.note ? ' · ' + cnEsc(r.note) : '') + '</span></td>' +
+        '<td class="v">' + cnNum(r.value) + ' <span class="u">' + cnEsc(r.unit) + '</span><span class="cn-sub">' + cnEsc((r.date || '').slice(0, 10)) + ' · ' + cnBadge(r.verifiedBy >= 2) + '</span></td>' +
+        '<td class="src">' + cnSourceList(r) + '</td></tr>';
+    }
+    return h + '</tbody></table>';
+  }
+  function cnRender(j){
+    CN.data = j;
+    const rows = j.rows || [], sum = j.summary || {};
+    const cards = [
+      ['قیمت تأییدشده', sum.verifiedRows || rows.length],
+      ['شرکت با قیمت تأییدشده', sum.companiesVerified || 0],
+      ['شرکت بررسی‌شده', sum.companiesChecked || 0],
+      ['دامنهٔ منبع', sum.sourceDomains || 0],
+    ];
+    const sm = document.getElementById('cnSummary');
+    if (sm) sm.innerHTML = cards.map(c => '<div class="cn-card"><small>' + cnEsc(c[0]) + '</small><b>' + cnEsc(c[1]) + '</b></div>').join('');
+    const wrap = document.getElementById('cnRows');
+    if (wrap) {
+      const groups = [['company', 'قیمت محصولات شرکت‌های چینی'], ['index', 'شاخص‌های بازار چین'], ['exchange', 'ارزش‌های بورس‌های تأییدشده']];
+      let h = '';
+      for (const [cat, title] of groups) {
+        const list = rows.filter(r => r.category === cat);
+        if (list.length) h += '<h3 class="cn-sec">' + title + '</h3>' + cnTable(list);
+      }
+      wrap.innerHTML = h || '<div class="t-empty">دادهٔ تأییدشده‌ای دریافت نشد.</div>';
+    }
+    const idx = document.getElementById('cnIndices');
+    if (idx) idx.innerHTML = (j.indices || []).map(x => '<div><b>' + cnEsc(x.name) + '</b> ' + cnBadge(x.status === 'verified') + '<small>' + cnEsc(x.note || '') + '</small></div>').join('');
+    const comp = document.getElementById('cnCompanies');
+    if (comp) {
+      const cs = j.companies || [];
+      const ok = cs.filter(c => c.status === 'verified'), no = cs.filter(c => c.status !== 'verified');
+      const chips = arr => arr.map(c => '<span class="cn-chip' + (c.status === 'verified' ? ' ok' : '') + '" title="' + cnEsc(c.note) + '">' + cnEsc(c.nameFa || c.name) + ' · ' + cnEsc(c.name) + '</span>').join('');
+      comp.innerHTML = '<div class="cn-sub">قیمت تأییدشده: ' + ok.length + ' شرکت</div><div class="cn-list">' + chips(ok) + '</div>' +
+        '<div class="cn-sub" style="margin-top:10px">بدون قیمت تأییدشدهٔ دو‌منبعی (عددی نمایش داده نمی‌شود): ' + no.length + ' شرکت</div><div class="cn-list">' + chips(no) + '</div>';
+      const t = document.getElementById('cnCoverT');
+      if (t) t.textContent = 'پوشش شرکت‌های چینی — ' + cs.length + ' شرکت بررسی شد (' + ok.length + ' با قیمت تأییدشده)؛ برای دیدن فهرست باز کنید';
+    }
+    const m = document.getElementById('cnMethod');
+    if (m) m.textContent = 'روش: ' + (j.method || '') + ' — زمان ساخت داده: ' + (j.generatedAt || '').replace('T', ' ').slice(0, 16) + ' UTC. قیمت‌های بدون تأیید دو منبع معتبر اصلاً نمایش داده نمی‌شوند.';
+    const u = document.getElementById('cnUpd');
+    if (u) u.textContent = 'ساخت: ' + (j.generatedAt || '').slice(0, 10);
+  }
+  async function cnPull(){
+    if (CN.busy) return; CN.busy = true;
+    try {
+      const r = await fetch('/api/china-prices', {cache: 'no-store'});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      cnRender(await r.json());
+    } catch (e) {
+      const w = document.getElementById('cnRows');
+      if (w) w.innerHTML = '<div class="t-empty">دریافت داده ناموفق: ' + cnEsc(e.message) + '</div>';
+    } finally { CN.busy = false; }
+  }
+  function cnStart(){
+    const b = document.getElementById('cnR');
+    if (b) b.addEventListener('click', () => { void cnPull(); });
+    void cnPull();
+    document.addEventListener('click', e => {
+      const tab = e.target.closest('[data-tab="china"]');
+      if (tab && !CN.data) void cnPull();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cnStart); else cnStart();
+})();
+</script>
+<script src="/vendor/cytoscape.min.js"></script><script src="/live-graph.js"></script><script src="/recharts-metalcharts.js"></script>
 <script src="/analysis-tab.js"></script></body></html>

@@ -19,7 +19,7 @@
   },
   "adapters": {
     "bloomberg": {
-      "enabled": true,
+      "enabled": false,
       "host": "localhost",
       "port": 8194,
       "ref_poll_seconds": 300,
@@ -578,12 +578,12 @@
       "min_obs": 60,
       "break_short": 20,
       "break_long": 120,
-      "break_vol_ratio": 2.0
+      "break_vol_ratio": 2
     },
     "quality_weights": {
-      "LIVE": 1.0,
-      "EOD": 1.0,
-      "LAST": 1.0,
+      "LIVE": 1,
+      "EOD": 1,
+      "LAST": 1,
       "MAN": 0.8,
       "DLY": 0.7,
       "SNAP": 0.4,
@@ -810,8 +810,8 @@
       "max_origins": 80
     },
     "scenario_sigma_bands": {
-      "inner": 1.0,
-      "outer": 2.0
+      "inner": 1,
+      "outer": 2
     },
     "attribution_factors": {
       "LME_3M": [
