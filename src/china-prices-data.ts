@@ -1035,7 +1035,11 @@ export const CHINA_PRICES_DATA: ChinaPricesPayload = {
       "name": "Shandong Xinfa",
       "nameFa": "شاندونگ شین‌فا",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی شرکت؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "信发集团有限公司 — official website",
+        "url": "https://www.xinfagroup.com.cn/"
+      }
     },
     {
       "name": "East Hope (Sanmenxia)",
@@ -1051,25 +1055,41 @@ export const CHINA_PRICES_DATA: ChinaPricesPayload = {
       "name": "Nanshan",
       "nameFa": "نانشان",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی شرکت؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "南山铝业 (Nanshan Aluminium) — official website",
+        "url": "https://www.nanshan.com.cn/"
+      }
     },
     {
       "name": "Hangzhou Jinjiang",
       "nameFa": "هانگژو جین‌جیانگ",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی شرکت؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "杭州锦江集团 — official website",
+        "url": "http://www.jinjiang-group.com/"
+      }
     },
     {
       "name": "Guangxi Huasheng",
       "nameFa": "گوانگشی هوآشنگ",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "قیمت منطقه‌ای این شرکت در لیست روزانهٔ رسمی چالکو منتشر می‌شود؛ عدد مجزا با دو منبع معتبر پیدا نشد.",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) — official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      }
     },
     {
       "name": "Wanji Xiangjiang",
       "nameFa": "وانجی شیانگ‌جیانگ",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی شرکت؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "万基控股集团 — official aluminium product page",
+        "url": "http://wanjigroup.com/home-prod-cid-42.html"
+      }
     },
     {
       "name": "Henan Wanji Aluminium",
@@ -1155,55 +1175,91 @@ export const CHINA_PRICES_DATA: ChinaPricesPayload = {
       "name": "State Power Investment (SPIC)",
       "nameFa": "سرمایه‌گذاری برق دولتی (SPIC)",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی بخش آلومینیوم؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "国家电投集团铝电投资有限公司 — official website",
+        "url": "http://ldgs.spic.com.cn/"
+      }
     },
     {
       "name": "Qiya Group",
       "nameFa": "چی‌یا گروپ",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی شرکت؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "其亚集团 — official website",
+        "url": "http://www.qylyjt.cn/"
+      }
     },
     {
       "name": "Joinworld (Xinjiang Zhonghe)",
       "nameFa": "شین‌جیانگ ژونگ‌هه",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی شرکت؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "新疆众和 — official product center",
+        "url": "https://www.joinworld.com/prduct_list.html"
+      }
     },
     {
       "name": "Geely Baikuang",
       "nameFa": "گیلی بای‌کوآنگ",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی شرکت؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "吉利百矿集团 — official website",
+        "url": "https://www.jlbkjt.com/"
+      }
     },
     {
       "name": "Dongxing Aluminium",
       "nameFa": "دونگ‌شینگ آلومینیوم",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی شرکت مادر (گروه جیوگانگ)؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "酒泉钢铁集团 (parent of 甘肃东兴铝业) — official website",
+        "url": "https://www.jiugang.com/"
+      }
     },
     {
       "name": "Qingtongxia Aluminium",
       "nameFa": "چینگ‌تونگ‌شیا آلومینیوم",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی بخش آلومینیوم؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "国家电投集团铝电投资有限公司 — official website",
+        "url": "http://ldgs.spic.com.cn/"
+      }
     },
     {
       "name": "Jiaozuo Wanfang",
       "nameFa": "جیائوژو وان‌فانگ",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی شرکت؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "焦作万方铝业 — official electrolytic aluminium page",
+        "url": "https://www.jzwfal.com/products_list/2.html"
+      }
     },
     {
       "name": "Guizhou Guanglv",
       "nameFa": "گوئیژو گوانگ‌لو",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی شرکت؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "广铝集团 — official alumina page",
+        "url": "http://www.gzga.com.cn/cn/industrial/class/380.html"
+      }
     },
     {
       "name": "Henan Zhongfu",
       "nameFa": "هنان ژونگ‌فو",
       "status": "unverified",
-      "note": "قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود."
+      "note": "سایت رسمی شرکت؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.",
+      "source": {
+        "name": "河南中孚实业 — official website",
+        "url": "https://www.zfsy.com.cn/"
+      }
     },
     {
       "name": "Chalco Chongqing",

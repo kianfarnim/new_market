@@ -2394,7 +2394,7 @@ window.onAtlasTheme=function(th,m){$('themeMode').value=m;graphStyles();applyCam
       };
       const chips = arr => arr.map(chip).join('');
       comp.innerHTML = '<div class="cn-sub">قیمت تأییدشده: ' + ok.length + ' شرکت</div><div class="cn-list">' + chips(ok) + '</div>' +
-        '<div class="cn-sub" style="margin-top:10px">بدون قیمت تأییدشدهٔ دو‌منبعی (عددی نمایش داده نمی‌شود؛ نشان‌دار = منبع قیمت معتبر و قابل باز شدن): ' + no.length + ' شرکت</div><div class="cn-list">' + chips(no) + '</div>';
+        '<div class="cn-sub" style="margin-top:10px">بدون قیمت تأییدشدهٔ دو‌منبعی (عددی نمایش داده نمی‌شود؛ نشان‌دار = منبع رسمی یا صفحهٔ قیمت قابل باز شدن): ' + no.length + ' شرکت</div><div class="cn-list">' + chips(no) + '</div>';
       const t = document.getElementById('cnCoverT');
       if (t) t.textContent = 'پوشش شرکت‌های چینی — ' + cs.length + ' شرکت بررسی شد (' + ok.length + ' با قیمت تأییدشده)؛ برای دیدن فهرست باز کنید';
     }

@@ -858,20 +858,35 @@ async function main() {
   const baotaiSrc = { name: '江西保太有色金属集团 — official sales prices', url: 'https://www.baotaigroup.com.cn/index/offer/index/catid/1.html' };
   const eastHopeSrc = { name: '东方希望电子销售系统 — official product price list', url: 'https://dzxs.easthope.cn/product?cateid=20' };
   const ppiSrc = { name: '生意社 (100ppi.com) — aluminium producer price quotes', url: 'https://al.100ppi.com/price/' };
+  const xinfaSrc = { name: '信发集团有限公司 — official website', url: 'https://www.xinfagroup.com.cn/' };
+  const nanshanSrc = { name: '南山铝业 (Nanshan Aluminium) — official website', url: 'https://www.nanshan.com.cn/' };
+  const jinjiangSrc = { name: '杭州锦江集团 — official website', url: 'http://www.jinjiang-group.com/' };
+  const wanjiSrc = { name: '万基控股集团 — official aluminium product page', url: 'http://wanjigroup.com/home-prod-cid-42.html' };
+  const spicAlSrc = { name: '国家电投集团铝电投资有限公司 — official website', url: 'http://ldgs.spic.com.cn/' };
+  const qiyaSrc = { name: '其亚集团 — official website', url: 'http://www.qylyjt.cn/' };
+  const joinworldSrc = { name: '新疆众和 — official product center', url: 'https://www.joinworld.com/prduct_list.html' };
+  const baikuangSrc = { name: '吉利百矿集团 — official website', url: 'https://www.jlbkjt.com/' };
+  const dongxingSrc = { name: '酒泉钢铁集团 (parent of 甘肃东兴铝业) — official website', url: 'https://www.jiugang.com/' };
+  const wanfangSrc = { name: '焦作万方铝业 — official electrolytic aluminium page', url: 'https://www.jzwfal.com/products_list/2.html' };
+  const guanglvSrc = { name: '广铝集团 — official alumina page', url: 'http://www.gzga.com.cn/cn/industrial/class/380.html' };
+  const zhongfuSrc = { name: '河南中孚实业 — official website', url: 'https://www.zfsy.com.cn/' };
   const chalcoSubNote = 'قیمت منطقه‌ای این شرکت در لیست روزانهٔ رسمی چالکو منتشر می‌شود؛ عدد مجزا با دو منبع معتبر پیدا نشد.';
   const noDualNote = 'قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.';
+  const officialNote = 'سایت رسمی شرکت؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.';
+  const spicNote = 'سایت رسمی بخش آلومینیوم؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.';
+  const parentNote = 'سایت رسمی شرکت مادر (گروه جیوگانگ)؛ قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.';
   const ppiNote = 'در فهرست قیمت تولیدکنندگان 生意社 (100ppi) آمده، اما قیمت هم‌روز از منبع دوم مستقل پیدا نشد؛ عددی نمایش داده نمی‌شود.';
 
   const companies = [
     ['Chalco (Chinalco)', 'چالکو', 'verified', chalcoSrc, 'لیست روزانهٔ رسمی چالکو با دو منبع مستقل (i001، cnal) تطبیق داده شد.'],
     ['China Hongqiao / Weiqiao', 'چاینا هونگ‌چیائو / وی‌چیائو', 'verified', hongqiaoSrc, 'شمش A00 روزانه با سه منبع مستقل (AluSeek، lvdingjia، cnal) تأیید شد.'],
     ['Jiangxi Baotai', 'جیانگشی بائوتای (江西保太有色金属集团)', 'verified', baotaiSrc, 'قیمت روزانهٔ رسمی شمش آلیاژی و میلهٔ آلومینیوم با lvdingjia و cnal تطبیق داده شد.'],
-    ['Shandong Xinfa', 'شاندونگ شین‌فا', 'unverified', null, noDualNote],
+    ['Shandong Xinfa', 'شاندونگ شین‌فا', 'unverified', xinfaSrc, officialNote],
     ['East Hope (Sanmenxia)', 'ایست هوپ (سانمن‌شیا)', 'unverified', eastHopeSrc, 'سامانهٔ فروش رسمی قیمت محصول (Al99.70) دارد، اما منبع دوم مستقلِ هم‌روز پیدا نشد؛ عددی نمایش داده نمی‌شود.'],
-    ['Nanshan', 'نانشان', 'unverified', null, noDualNote],
-    ['Hangzhou Jinjiang', 'هانگژو جین‌جیانگ', 'unverified', null, noDualNote],
-    ['Guangxi Huasheng', 'گوانگشی هوآشنگ', 'unverified', null, noDualNote],
-    ['Wanji Xiangjiang', 'وانجی شیانگ‌جیانگ', 'unverified', null, noDualNote],
+    ['Nanshan', 'نانشان', 'unverified', nanshanSrc, officialNote],
+    ['Hangzhou Jinjiang', 'هانگژو جین‌جیانگ', 'unverified', jinjiangSrc, officialNote],
+    ['Guangxi Huasheng', 'گوانگشی هوآشنگ', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Wanji Xiangjiang', 'وانجی شیانگ‌جیانگ', 'unverified', wanjiSrc, officialNote],
     ['Henan Wanji Aluminium', 'هنان وان‌جی آلومینیوم', 'unverified', ppiSrc, ppiNote],
     ['Yidian Group — Shanxian Hengkang', 'ای‌دیان — شان‌شیان هِن‌کانگ', 'unverified', ppiSrc, ppiNote],
     ['Yidian Group — Henan Yugang Longquan', 'ای‌دیان — هنان یوگانگ لونگ‌چوان', 'unverified', ppiSrc, ppiNote],
@@ -880,15 +895,15 @@ async function main() {
     ['Xinjiang Jiarun', 'شین‌جیانگ جیارون', 'unverified', ppiSrc, ppiNote],
     ['Shaanxi Nonferrous Yulin New Materials', 'شاآنشی غیرآهنی یولین نیو متریالز', 'unverified', ppiSrc, ppiNote],
     ['Qinghai Baihe Aluminium', 'چینگ‌های بای‌هه آلومینیوم', 'unverified', ppiSrc, ppiNote],
-    ['State Power Investment (SPIC)', 'سرمایه‌گذاری برق دولتی (SPIC)', 'unverified', null, noDualNote],
-    ['Qiya Group', 'چی‌یا گروپ', 'unverified', null, noDualNote],
-    ['Joinworld (Xinjiang Zhonghe)', 'شین‌جیانگ ژونگ‌هه', 'unverified', null, noDualNote],
-    ['Geely Baikuang', 'گیلی بای‌کوآنگ', 'unverified', null, noDualNote],
-    ['Dongxing Aluminium', 'دونگ‌شینگ آلومینیوم', 'unverified', null, noDualNote],
-    ['Qingtongxia Aluminium', 'چینگ‌تونگ‌شیا آلومینیوم', 'unverified', null, noDualNote],
-    ['Jiaozuo Wanfang', 'جیائوژو وان‌فانگ', 'unverified', null, noDualNote],
-    ['Guizhou Guanglv', 'گوئیژو گوانگ‌لو', 'unverified', null, noDualNote],
-    ['Henan Zhongfu', 'هنان ژونگ‌فو', 'unverified', null, noDualNote],
+    ['State Power Investment (SPIC)', 'سرمایه‌گذاری برق دولتی (SPIC)', 'unverified', spicAlSrc, spicNote],
+    ['Qiya Group', 'چی‌یا گروپ', 'unverified', qiyaSrc, officialNote],
+    ['Joinworld (Xinjiang Zhonghe)', 'شین‌جیانگ ژونگ‌هه', 'unverified', joinworldSrc, officialNote],
+    ['Geely Baikuang', 'گیلی بای‌کوآنگ', 'unverified', baikuangSrc, officialNote],
+    ['Dongxing Aluminium', 'دونگ‌شینگ آلومینیوم', 'unverified', dongxingSrc, parentNote],
+    ['Qingtongxia Aluminium', 'چینگ‌تونگ‌شیا آلومینیوم', 'unverified', spicAlSrc, spicNote],
+    ['Jiaozuo Wanfang', 'جیائوژو وان‌فانگ', 'unverified', wanfangSrc, officialNote],
+    ['Guizhou Guanglv', 'گوئیژو گوانگ‌لو', 'unverified', guanglvSrc, officialNote],
+    ['Henan Zhongfu', 'هنان ژونگ‌فو', 'unverified', zhongfuSrc, officialNote],
     ['Chalco Chongqing', 'چالکو چونگ‌چینگ', 'unverified', chalcoSrc, chalcoSubNote],
     ['Chalco Guizhou Huajin', 'چالکو گوئیژو هوآجین', 'unverified', chalcoSrc, chalcoSubNote],
     ['Chalco Guangxi Pingguo', 'چالکو گوانگشی پینگ‌گو', 'unverified', chalcoSrc, chalcoSubNote],
