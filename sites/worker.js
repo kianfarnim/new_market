@@ -6077,7 +6077,7 @@ ${context}`;
 
 // src/china-prices-data.ts
 var CHINA_PRICES_DATA = {
-  "generatedAt": "2026-12-15T10:48:55.409Z",
+  "generatedAt": "2026-12-15T12:00:03.223Z",
   "method": "Tavily search + Firecrawl search/scrape\u061B \u0641\u0642\u0637 \u0627\u0639\u062F\u0627\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F \u06A9\u0647 \u062D\u062F\u0627\u0642\u0644 \u062F\u0648 \u062F\u0627\u0645\u0646\u0647\u0654 \u0645\u0633\u062A\u0642\u0644 \u062F\u0631 \u0628\u0627\u0632\u0647\u0654 \u062D\u062F\u0627\u06A9\u062B\u0631 \u06CC\u06A9 \u0631\u0648\u0632\u060C \u0628\u0627 \u0627\u062E\u062A\u0644\u0627\u0641 \u062D\u062F\u0627\u06A9\u062B\u0631 \u06F0\u066B\u06F5\u066A \u062A\u0623\u06CC\u06CC\u062F \u06A9\u0646\u0646\u062F.",
   "providers": [
     "Tavily",
@@ -6106,11 +6106,11 @@ var CHINA_PRICES_DATA = {
     }
   },
   "summary": {
-    "verifiedRows": 15,
-    "companiesVerified": 2,
-    "companiesChecked": 35,
-    "unverifiedCompanies": 33,
-    "sourceDomains": 8
+    "verifiedRows": 24,
+    "companiesVerified": 3,
+    "companiesChecked": 51,
+    "unverifiedCompanies": 48,
+    "sourceDomains": 10
   },
   "rows": [
     {
@@ -6125,7 +6125,7 @@ var CHINA_PRICES_DATA = {
       "note": "\u062A\u062D\u0648\u06CC\u0644 \u0646\u0642\u062F\u06CC\u061B \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A \u0686\u0627\u0644\u06A9\u0648 \u0628\u0627 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
       "value": 19950,
       "date": "2026-12-15",
-      "verifiedBy": 2,
+      "verifiedBy": 3,
       "sources": [
         {
           "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
@@ -6143,6 +6143,15 @@ var CHINA_PRICES_DATA = {
           "value": 19950,
           "date": "2026-12-15",
           "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
           "agrees": true
         }
       ]
@@ -6159,7 +6168,7 @@ var CHINA_PRICES_DATA = {
       "note": "\u062A\u062D\u0648\u06CC\u0644 \u0646\u0642\u062F\u06CC\u061B \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A \u0686\u0627\u0644\u06A9\u0648 \u0628\u0627 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
       "value": 19920,
       "date": "2026-12-15",
-      "verifiedBy": 2,
+      "verifiedBy": 3,
       "sources": [
         {
           "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
@@ -6177,6 +6186,15 @@ var CHINA_PRICES_DATA = {
           "value": 19920,
           "date": "2026-12-15",
           "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 19920,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
           "agrees": true
         }
       ]
@@ -6193,7 +6211,7 @@ var CHINA_PRICES_DATA = {
       "note": "\u062A\u062D\u0648\u06CC\u0644 \u0646\u0642\u062F\u06CC\u061B \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A \u0686\u0627\u0644\u06A9\u0648 \u0628\u0627 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
       "value": 19920,
       "date": "2026-12-15",
-      "verifiedBy": 2,
+      "verifiedBy": 3,
       "sources": [
         {
           "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
@@ -6211,6 +6229,15 @@ var CHINA_PRICES_DATA = {
           "value": 19920,
           "date": "2026-12-15",
           "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 19920,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
           "agrees": true
         }
       ]
@@ -6227,7 +6254,7 @@ var CHINA_PRICES_DATA = {
       "note": "\u062A\u062D\u0648\u06CC\u0644 \u0646\u0642\u062F\u06CC\u061B \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A \u0686\u0627\u0644\u06A9\u0648 \u0628\u0627 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
       "value": 19880,
       "date": "2026-12-15",
-      "verifiedBy": 2,
+      "verifiedBy": 3,
       "sources": [
         {
           "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
@@ -6245,6 +6272,15 @@ var CHINA_PRICES_DATA = {
           "value": 19880,
           "date": "2026-12-15",
           "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 19880,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
           "agrees": true
         }
       ]
@@ -6261,7 +6297,7 @@ var CHINA_PRICES_DATA = {
       "note": "\u0642\u06CC\u0645\u062A \u0646\u0642\u062F\u06CC \u0627\u0639\u0644\u0627\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648\u061B \u0628\u0627 \u062A\u0628\u0644\u06CC\u063A\u0627\u062A/\u0628\u0627\u0632\u0646\u0634\u0631 \u0645\u0633\u062A\u0642\u0644 \u062A\u0623\u06CC\u06CC\u062F \u0634\u062F.",
       "value": 2675,
       "date": "2026-12-15",
-      "verifiedBy": 2,
+      "verifiedBy": 3,
       "sources": [
         {
           "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
@@ -6279,6 +6315,15 @@ var CHINA_PRICES_DATA = {
           "value": 2675,
           "date": "2026-12-15",
           "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 2675,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
           "agrees": true
         }
       ]
@@ -6295,7 +6340,7 @@ var CHINA_PRICES_DATA = {
       "note": "\u0642\u06CC\u0645\u062A \u0646\u0642\u062F\u06CC \u0627\u0639\u0644\u0627\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648\u061B \u0628\u0627 \u062A\u0628\u0644\u06CC\u063A\u0627\u062A/\u0628\u0627\u0632\u0646\u0634\u0631 \u0645\u0633\u062A\u0642\u0644 \u062A\u0623\u06CC\u06CC\u062F \u0634\u062F.",
       "value": 2705,
       "date": "2026-12-15",
-      "verifiedBy": 2,
+      "verifiedBy": 3,
       "sources": [
         {
           "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
@@ -6313,6 +6358,15 @@ var CHINA_PRICES_DATA = {
           "value": 2705,
           "date": "2026-12-15",
           "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 2705,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
           "agrees": true
         }
       ]
@@ -6329,7 +6383,7 @@ var CHINA_PRICES_DATA = {
       "note": "\u0642\u06CC\u0645\u062A \u0646\u0642\u062F\u06CC \u0627\u0639\u0644\u0627\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648\u061B \u0628\u0627 \u062A\u0628\u0644\u06CC\u063A\u0627\u062A/\u0628\u0627\u0632\u0646\u0634\u0631 \u0645\u0633\u062A\u0642\u0644 \u062A\u0623\u06CC\u06CC\u062F \u0634\u062F.",
       "value": 2705,
       "date": "2026-12-15",
-      "verifiedBy": 2,
+      "verifiedBy": 3,
       "sources": [
         {
           "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
@@ -6347,6 +6401,15 @@ var CHINA_PRICES_DATA = {
           "value": 2705,
           "date": "2026-12-15",
           "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 2705,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
           "agrees": true
         }
       ]
@@ -6363,7 +6426,7 @@ var CHINA_PRICES_DATA = {
       "note": "\u0642\u06CC\u0645\u062A \u0646\u0642\u062F\u06CC \u0627\u0639\u0644\u0627\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648\u061B \u0628\u0627 \u062A\u0628\u0644\u06CC\u063A\u0627\u062A/\u0628\u0627\u0632\u0646\u0634\u0631 \u0645\u0633\u062A\u0642\u0644 \u062A\u0623\u06CC\u06CC\u062F \u0634\u062F.",
       "value": 2715,
       "date": "2026-12-15",
-      "verifiedBy": 2,
+      "verifiedBy": 3,
       "sources": [
         {
           "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
@@ -6381,6 +6444,15 @@ var CHINA_PRICES_DATA = {
           "value": 2715,
           "date": "2026-12-15",
           "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 2715,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
           "agrees": true
         }
       ]
@@ -6397,7 +6469,7 @@ var CHINA_PRICES_DATA = {
       "note": "\u0642\u06CC\u0645\u062A \u0646\u0642\u062F\u06CC \u0627\u0639\u0644\u0627\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648\u061B \u0628\u0627 \u062A\u0628\u0644\u06CC\u063A\u0627\u062A/\u0628\u0627\u0632\u0646\u0634\u0631 \u0645\u0633\u062A\u0642\u0644 \u062A\u0623\u06CC\u06CC\u062F \u0634\u062F.",
       "value": 2630,
       "date": "2026-12-15",
-      "verifiedBy": 2,
+      "verifiedBy": 3,
       "sources": [
         {
           "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
@@ -6416,6 +6488,15 @@ var CHINA_PRICES_DATA = {
           "date": "2026-12-15",
           "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
           "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 2630,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
         }
       ]
     },
@@ -6431,7 +6512,7 @@ var CHINA_PRICES_DATA = {
       "note": "\u0634\u0645\u0634 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u0647\u0648\u0646\u06AF\u200C\u0686\u06CC\u0627\u0626\u0648\u061B \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 \u0628\u0627\u0632\u0627\u0631.",
       "value": 20130,
       "date": "2026-12-15",
-      "verifiedBy": 2,
+      "verifiedBy": 3,
       "sources": [
         {
           "name": "AluSeek \u2014 China aluminium spot prices",
@@ -6449,6 +6530,375 @@ var CHINA_PRICES_DATA = {
           "value": 20130,
           "date": "2026-12-15",
           "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-15/1797304714673827.shtml",
+          "domain": "market.cnal.com",
+          "value": 20130,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_adc12",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0622\u0644\u06CC\u0627\u0698 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 ADC12",
+      "productEn": "Aluminium alloy ingot ADC12",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 20700,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 20700,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/bt_lvding/",
+          "domain": "lvdingjia.com",
+          "value": 20700,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 20600,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_adc12f",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0622\u0644\u06CC\u0627\u0698 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 ADC12-F",
+      "productEn": "Aluminium alloy ingot ADC12-F",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 20200,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 20200,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/bt_lvding/",
+          "domain": "lvdingjia.com",
+          "value": 20200,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 20100,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_alsi9cu3",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0622\u0644\u06CC\u0627\u0698 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 AlSi9Cu3",
+      "productEn": "Aluminium alloy ingot AlSi9Cu3",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 21600,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 21600,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/bt_lvding/",
+          "domain": "lvdingjia.com",
+          "value": 21600,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 21500,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_a380",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0622\u0644\u06CC\u0627\u0698 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 A380",
+      "productEn": "Aluminium alloy ingot A380",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 22300,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 22300,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/bt_lvding/",
+          "domain": "lvdingjia.com",
+          "value": 22300,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 22200,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_ac2b",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0622\u0644\u06CC\u0627\u0698 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 AC2B",
+      "productEn": "Aluminium alloy ingot AC2B",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 21800,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 21800,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/bt_lvding/",
+          "domain": "lvdingjia.com",
+          "value": 21800,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 21700,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_diecast",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0634\u0645\u0634 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u0631\u06CC\u062E\u062A\u06AF\u06CC (\u538B\u94F8\u94DD)",
+      "productEn": "Die-cast aluminium ingot (\u538B\u94F8\u94DD)",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 19700,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 19700,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/bt_lvding/",
+          "domain": "lvdingjia.com",
+          "value": 19700,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 19600,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": false
+        }
+      ]
+    },
+    {
+      "id": "baotai_rod_6063_1",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0645\u06CC\u0644\u0647\u0654 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 6063 \u062F\u0631\u062C\u0647 \u06CC\u06A9 (\u0622\u0647\u0646 \u2264 0.25\u066A)",
+      "productEn": "6063 aluminium rod, grade 1 (Fe \u2264 0.25%)",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 20600,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/165.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 20600,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 20500,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_rod_6063_2",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0645\u06CC\u0644\u0647\u0654 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 6063 \u062F\u0631\u062C\u0647 \u062F\u0648 (\u0622\u0647\u0646 0.25\u20130.35\u066A)",
+      "productEn": "6063 aluminium rod, grade 2 (Fe 0.25\u20130.35%)",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 20500,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/165.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 20500,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 20400,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_rod_6061f",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0645\u06CC\u0644\u0647\u0654 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 6061-F (\u0622\u0647\u0646 > 0.35\u066A)",
+      "productEn": "6061-F aluminium rod (Fe > 0.35%)",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 20200,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/165.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 20200,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 20100,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
           "agrees": true
         }
       ]
@@ -6629,13 +7079,31 @@ var CHINA_PRICES_DATA = {
       "name": "Chalco (Chinalco)",
       "nameFa": "\u0686\u0627\u0644\u06A9\u0648",
       "status": "verified",
-      "note": "\u062D\u062F\u0627\u0642\u0644 \u06CC\u06A9 \u0642\u06CC\u0645\u062A \u0645\u062D\u0635\u0648\u0644 \u0628\u0627 \u062A\u0623\u06CC\u06CC\u062F \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u062B\u0628\u062A \u0634\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (i001\u060C cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F."
     },
     {
       "name": "China Hongqiao / Weiqiao",
       "nameFa": "\u0686\u0627\u06CC\u0646\u0627 \u0647\u0648\u0646\u06AF\u200C\u0686\u06CC\u0627\u0626\u0648 / \u0648\u06CC\u200C\u0686\u06CC\u0627\u0626\u0648",
       "status": "verified",
-      "note": "\u062D\u062F\u0627\u0642\u0644 \u06CC\u06A9 \u0642\u06CC\u0645\u062A \u0645\u062D\u0635\u0648\u0644 \u0628\u0627 \u062A\u0623\u06CC\u06CC\u062F \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u062B\u0628\u062A \u0634\u062F."
+      "source": {
+        "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 China Hongqiao daily price",
+        "url": "https://market.cnal.com/hongqiao/"
+      },
+      "note": "\u0634\u0645\u0634 A00 \u0631\u0648\u0632\u0627\u0646\u0647 \u0628\u0627 \u0633\u0647 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (AluSeek\u060C lvdingjia\u060C cnal) \u062A\u0623\u06CC\u06CC\u062F \u0634\u062F."
+    },
+    {
+      "name": "Jiangxi Baotai",
+      "nameFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "status": "verified",
+      "source": {
+        "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official sales prices",
+        "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0634\u0645\u0634 \u0622\u0644\u06CC\u0627\u0698\u06CC \u0648 \u0645\u06CC\u0644\u0647\u0654 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u0628\u0627 lvdingjia \u0648 cnal \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F."
     },
     {
       "name": "Shandong Xinfa",
@@ -6647,7 +7115,11 @@ var CHINA_PRICES_DATA = {
       "name": "East Hope (Sanmenxia)",
       "nameFa": "\u0627\u06CC\u0633\u062A \u0647\u0648\u067E (\u0633\u0627\u0646\u0645\u0646\u200C\u0634\u06CC\u0627)",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "\u4E1C\u65B9\u5E0C\u671B\u7535\u5B50\u9500\u552E\u7CFB\u7EDF \u2014 official product price list",
+        "url": "https://dzxs.easthope.cn/product?cateid=20"
+      },
+      "note": "\u0633\u0627\u0645\u0627\u0646\u0647\u0654 \u0641\u0631\u0648\u0634 \u0631\u0633\u0645\u06CC \u0642\u06CC\u0645\u062A \u0645\u062D\u0635\u0648\u0644 (Al99.70) \u062F\u0627\u0631\u062F\u060C \u0627\u0645\u0627 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644\u0650 \u0647\u0645\u200C\u0631\u0648\u0632 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
     },
     {
       "name": "Nanshan",
@@ -6674,6 +7146,128 @@ var CHINA_PRICES_DATA = {
       "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
     },
     {
+      "name": "Henan Wanji Aluminium",
+      "nameFa": "\u0647\u0646\u0627\u0646 \u0648\u0627\u0646\u200C\u062C\u06CC \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Yidian Group \u2014 Shanxian Hengkang",
+      "nameFa": "\u0627\u06CC\u200C\u062F\u06CC\u0627\u0646 \u2014 \u0634\u0627\u0646\u200C\u0634\u06CC\u0627\u0646 \u0647\u0650\u0646\u200C\u06A9\u0627\u0646\u06AF",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Yidian Group \u2014 Henan Yugang Longquan",
+      "nameFa": "\u0627\u06CC\u200C\u062F\u06CC\u0627\u0646 \u2014 \u0647\u0646\u0627\u0646 \u06CC\u0648\u06AF\u0627\u0646\u06AF \u0644\u0648\u0646\u06AF\u200C\u0686\u0648\u0627\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Yidian Group \u2014 Luoyang Yugang Longquan",
+      "nameFa": "\u0627\u06CC\u200C\u062F\u06CC\u0627\u0646 \u2014 \u0644\u0648\u0626\u0648\u06CC\u0627\u0646\u06AF \u06CC\u0648\u06AF\u0627\u0646\u06AF \u0644\u0648\u0646\u06AF\u200C\u0686\u0648\u0627\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Huanghe Xinye",
+      "nameFa": "\u0647\u0648\u0627\u0646\u06AF\u200C\u0647\u0647 \u0634\u06CC\u0646\u200C\u06CC\u0647",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Xinjiang Jiarun",
+      "nameFa": "\u0634\u06CC\u0646\u200C\u062C\u06CC\u0627\u0646\u06AF \u062C\u06CC\u0627\u0631\u0648\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Shaanxi Nonferrous Yulin New Materials",
+      "nameFa": "\u0634\u0627\u0622\u0646\u0634\u06CC \u063A\u06CC\u0631\u0622\u0647\u0646\u06CC \u06CC\u0648\u0644\u06CC\u0646 \u0646\u06CC\u0648 \u0645\u062A\u0631\u06CC\u0627\u0644\u0632",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Qinghai Baihe Aluminium",
+      "nameFa": "\u0686\u06CC\u0646\u06AF\u200C\u0647\u0627\u06CC \u0628\u0627\u06CC\u200C\u0647\u0647 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "State Power Investment (SPIC)",
+      "nameFa": "\u0633\u0631\u0645\u0627\u06CC\u0647\u200C\u06AF\u0630\u0627\u0631\u06CC \u0628\u0631\u0642 \u062F\u0648\u0644\u062A\u06CC (SPIC)",
+      "status": "unverified",
+      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Qiya Group",
+      "nameFa": "\u0686\u06CC\u200C\u06CC\u0627 \u06AF\u0631\u0648\u067E",
+      "status": "unverified",
+      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Joinworld (Xinjiang Zhonghe)",
+      "nameFa": "\u0634\u06CC\u0646\u200C\u062C\u06CC\u0627\u0646\u06AF \u0698\u0648\u0646\u06AF\u200C\u0647\u0647",
+      "status": "unverified",
+      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Geely Baikuang",
+      "nameFa": "\u06AF\u06CC\u0644\u06CC \u0628\u0627\u06CC\u200C\u06A9\u0648\u0622\u0646\u06AF",
+      "status": "unverified",
+      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Dongxing Aluminium",
+      "nameFa": "\u062F\u0648\u0646\u06AF\u200C\u0634\u06CC\u0646\u06AF \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645",
+      "status": "unverified",
+      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Qingtongxia Aluminium",
+      "nameFa": "\u0686\u06CC\u0646\u06AF\u200C\u062A\u0648\u0646\u06AF\u200C\u0634\u06CC\u0627 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645",
+      "status": "unverified",
+      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Jiaozuo Wanfang",
+      "nameFa": "\u062C\u06CC\u0627\u0626\u0648\u0698\u0648 \u0648\u0627\u0646\u200C\u0641\u0627\u0646\u06AF",
+      "status": "unverified",
+      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
       "name": "Guizhou Guanglv",
       "nameFa": "\u06AF\u0648\u0626\u06CC\u0698\u0648 \u06AF\u0648\u0627\u0646\u06AF\u200C\u0644\u0648",
       "status": "unverified",
@@ -6689,151 +7283,251 @@ var CHINA_PRICES_DATA = {
       "name": "Chalco Chongqing",
       "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0686\u0648\u0646\u06AF\u200C\u0686\u06CC\u0646\u06AF",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Chalco Guizhou Huajin",
       "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u06AF\u0648\u0626\u06CC\u0698\u0648 \u0647\u0648\u0622\u062C\u06CC\u0646",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Chalco Guangxi Pingguo",
       "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u06AF\u0648\u0627\u0646\u06AF\u0634\u06CC \u067E\u06CC\u0646\u06AF\u200C\u06AF\u0648",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Chalco Shandong",
       "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0634\u0627\u0646\u062F\u0648\u0646\u06AF",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Chalco Shanxi New Material",
       "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0634\u0627\u0646\u0634\u06CC \u0646\u06CC\u0648 \u0645\u062A\u0631\u06CC\u0627\u0644",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Chalco Shanxi Huaxing",
       "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0634\u0627\u0646\u0634\u06CC \u0647\u0648\u0622\u0634\u06CC\u0646\u06AF",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Chalco Xinghua Technology",
       "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0634\u06CC\u0646\u06AF\u200C\u0647\u0648\u0627 \u062A\u06A9\u0646\u0648\u0644\u0648\u0698\u06CC",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Chalco Zhengzhou",
       "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0698\u0646\u06AF\u0698\u0648",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Chalco Zhongzhou",
       "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0698\u0648\u0646\u06AF\u0698\u0648",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Chalco Zunyi",
       "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0632\u0648\u0646\u06CC\u06CC",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Guixi Huayin",
       "nameFa": "\u06AF\u0648\u06CC\u06CC\u200C\u0634\u06CC \u0647\u0648\u0622\u06CC\u06CC\u0646",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Jiaokou",
       "nameFa": "\u062C\u06CC\u0627\u0626\u0648\u06A9\u0648",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Kaiman",
       "nameFa": "\u06A9\u0627\u06CC\u0645\u0627\u0646",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Lubei",
       "nameFa": "\u0644\u0648\u0628\u06CC",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Luneng Jinbei",
       "nameFa": "\u0644\u0648\u0646\u0646\u06AF \u062C\u06CC\u0646\u200C\u0628\u06CC",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Nanchuan",
       "nameFa": "\u0646\u0627\u0646\u0686\u0648\u0627\u0646",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Pingdingshan",
       "nameFa": "\u067E\u06CC\u0646\u06AF\u200C\u062F\u06CC\u0646\u06AF\u200C\u0634\u0627\u0646",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Shanxi Tongde",
       "nameFa": "\u0634\u0627\u0646\u0634\u06CC \u062A\u0648\u0646\u06AF\u200C\u062F\u0647",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Wusheng (Pinglu)",
       "nameFa": "\u0648\u0648\u0634\u0646\u06AF (\u067E\u06CC\u0646\u06AF\u200C\u0644\u0648)",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Yangquan",
       "nameFa": "\u06CC\u0627\u0646\u06AF\u200C\u0686\u0648\u0627\u0646",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Yimei",
       "nameFa": "\u06CC\u06CC\u200C\u0645\u06CC",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Yunnan",
       "nameFa": "\u06CC\u0648\u0646\u200C\u0646\u0627\u0646",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Zhongmei",
       "nameFa": "\u0698\u0648\u0646\u06AF\u200C\u0645\u06CC",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Dingtai Tuoyuan",
       "nameFa": "\u062F\u06CC\u0646\u06AF\u200C\u062A\u0627\u06CC \u062A\u0648\u0626\u0648\u06CC\u0648\u0627\u0646",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     },
     {
       "name": "Zhengzhou Institute",
       "nameFa": "\u0645\u0624\u0633\u0633\u0647 \u0698\u0646\u06AF\u0698\u0648",
       "status": "unverified",
-      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
     }
   ],
   "indices": [

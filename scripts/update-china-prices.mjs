@@ -250,6 +250,116 @@ function parseWorldalShfe(md, section) {
   return best ? { date, ...best } : null;
 }
 
+function stripHtml(html) {
+  return String(html)
+    .replace(/<script[\s\S]*?<\/script>/g, '')
+    .replace(/<style[\s\S]*?<\/style>/g, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&gt;/g, '>')
+    .replace(/&lt;/g, '<')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ');
+}
+
+async function cnalArticle(kind, titleNeedle) {
+  const listUrl = kind === 'chalco' ? 'https://market.cnal.com/chalco' : 'https://market.cnal.com/other';
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const html = await fetchText(listUrl);
+      const re = new RegExp(
+        `<a[^>]+href="(https:\\/\\/market\\.cnal\\.com\\/${kind}\\/\\d{4}\\/\\d{2}-\\d{2}\\/[^"]+)"[^>]*>([^<]*)<\\/a>`,
+        'g',
+      );
+      let m;
+      while ((m = re.exec(html))) {
+        if (!titleNeedle || m[2].includes(titleNeedle)) {
+          const pageHtml = await fetchText(m[1]);
+          return { url: m[1], html: pageHtml, title: m[2] };
+        }
+      }
+      throw new Error('link not found: ' + titleNeedle);
+    } catch (e) {
+      lastErr = e;
+      await sleep(1500);
+    }
+  }
+  throw lastErr || new Error('cnal fetch failed');
+}
+
+function parseCnalChalco(html) {
+  const t = stripHtml(html);
+  const dm = /报价时间：(\d{4}-\d{2}-\d{2})/.exec(t);
+  const al = /铝锭\s*AL99\.70\s*现货\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)/.exec(t);
+  const ao = /氧化铝\s*现货\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)/.exec(t);
+  if (!dm || !al || !ao) return null;
+  return {
+    date: dm[1],
+    al: { east: num(al[1]), south: num(al[2]), southwest: num(al[3]), central: num(al[4]) },
+    ao: { shandong: num(ao[1]), henan: num(ao[2]), shanxi: num(ao[3]), guizhou: num(ao[4]), guangxi: num(ao[5]) },
+  };
+}
+
+function parseCnalHongqiao(html) {
+  const t = stripHtml(html);
+  const dm = /中国宏桥集团(\d{4})年(\d{1,2})月(\d{1,2})\s*日\s*产品报价/.exec(t);
+  const pm = /A00铝\s+([\d,]+)\s+([\d,]+)/.exec(t);
+  if (!dm || !pm) return null;
+  return { date: ymd(dm[1], dm[2], dm[3]), value: num(pm[1]) };
+}
+
+function parseCnalBaotai(html) {
+  const t = stripHtml(html);
+  const dm = /(\d{4}-\d{2}-\d{2})\s+\d{2}:\d{2}:\d{2}/.exec(t);
+  if (!dm) return null;
+  const items = {};
+  const keys = [
+    'ADC12-F',
+    'ADC12',
+    'AlSi9Cu3',
+    'A380',
+    'AC2B',
+    '压铸铝',
+    '一级铝棒（铁<0.25）',
+    '二级铝棒（铁0.25～0.35）',
+    '三级铝棒（铁>0.35）',
+  ];
+  for (const key of keys) {
+    const esc = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const m = new RegExp(esc + '\\s+([\\d,]+)\\s+([\\d,]+)').exec(t);
+    if (m) items[key] = { value: num(m[1]), date: dm[1] };
+  }
+  return { date: dm[1], items };
+}
+
+function parseBaotaiOfficial(md) {
+  const lines = md.split('\n').map((s) => s.trim()).filter(Boolean);
+  const items = {};
+  for (let i = 4; i < lines.length; i++) {
+    const dm = /^\*\*(\d{4}-\d{2}-\d{2})\*\*$/.exec(lines[i]);
+    if (!dm) continue;
+    const name = lines[i - 4].replace(/\*/g, '').trim();
+    const val = num(lines[i - 3].replace(/\*/g, ''));
+    if (name && Number.isFinite(val) && val > 0) items[name] = { value: val, date: dm[1] };
+  }
+  return items;
+}
+
+function parseLvdingjiaBaotai(md) {
+  const dm = /【大沥铝材网】(\d{1,2})月(\d{1,2})日([^\n]+)/.exec(md);
+  if (!dm) return null;
+  const mo = Number(dm[1]), day = Number(dm[2]);
+  const ym = new RegExp(`(\\d{4})年0?${mo}月0?${day}日`).exec(md);
+  const date = ymd(ym ? ym[1] : 2026, mo, day);
+  const items = {};
+  for (const m of dm[3].matchAll(/([^；。,:：]+):(\d+)~\d+均价\d+/g)) {
+    const name = m[1].trim();
+    if (name) items[name] = { value: num(m[2]), date };
+  }
+  return { date, items };
+}
+
 async function sinaDaily(symbol, date) {
   const url = `https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20_${symbol}=/InnerFuturesNewService.getDailyKLine?symbol=${symbol}`;
   const txt = await fetchText(url);
@@ -269,6 +379,8 @@ const SOURCE_META = {
   'worldal.com': { name: 'Worldal / cnal.com — SHFE close table', reliability: 'trade data' },
   'finance.sina.com.cn': { name: 'Sina Finance — SHFE daily K-line', reliability: 'exchange feed' },
   'chalcoaluminum.com': { name: 'Chalco Aluminum — benchmark references', reliability: 'company reference' },
+  'market.cnal.com': { name: '世铝网 (cnal.com) — daily price tables', reliability: 'trade data' },
+  'baotaigroup.com.cn': { name: '江西保太有色金属集团 — official daily sales prices', reliability: 'official' },
 };
 
 function domainOf(url) {
@@ -412,6 +524,66 @@ async function main() {
   const sinaAl = worldalAl ? await sinaDaily('AL0', worldalAl.date).catch(() => null) : null;
   const sinaAo = worldalAo ? await sinaDaily('AO0', worldalAo.date).catch(() => null) : null;
 
+  // Independent daily price tables on cnal.com (世铝网): Chalco, China Hongqiao and Jiangxi Baotai.
+  let cnalChalco = null, cnalChalcoUrl = null;
+  try {
+    const a = await cnalArticle('chalco', '中铝股份公司铝锭销售价格');
+    cnalChalco = parseCnalChalco(a.html);
+    cnalChalcoUrl = a.url;
+    if (!cnalChalco) throw new Error('table not parsed');
+    console.log('   · cnal Chalco table:', cnalChalco.date, cnalChalcoUrl);
+  } catch (e) {
+    console.warn('   · cnal Chalco skipped:', e.message);
+  }
+  await sleep(2000);
+
+  let cnalHongqiao = null, cnalHongqiaoUrl = null;
+  try {
+    const a = await cnalArticle('other', '中国宏桥集团铝锭价格');
+    cnalHongqiao = parseCnalHongqiao(a.html);
+    cnalHongqiaoUrl = a.url;
+    if (!cnalHongqiao) throw new Error('table not parsed');
+    console.log('   · cnal Hongqiao quote:', cnalHongqiao.date, cnalHongqiao.value, cnalHongqiaoUrl);
+  } catch (e) {
+    console.warn('   · cnal Hongqiao skipped:', e.message);
+  }
+  await sleep(2000);
+
+  let cnalBaotai = null, cnalBaotaiUrl = null;
+  try {
+    const a = await cnalArticle('other', '江西保太集团铝合金锭价格');
+    cnalBaotai = parseCnalBaotai(a.html);
+    cnalBaotaiUrl = a.url;
+    if (!cnalBaotai) throw new Error('table not parsed');
+    console.log('   · cnal Baotai quote:', cnalBaotai.date, Object.keys(cnalBaotai.items).length, 'items', cnalBaotaiUrl);
+  } catch (e) {
+    console.warn('   · cnal Baotai skipped:', e.message);
+  }
+  await sleep(2000);
+
+  // Jiangxi Baotai official daily sales prices (alloy ingots + aluminium rods) and the independent
+  // lvdingjia.com mirror of the same figures.
+  let baotaiOfficial = {};
+  try {
+    const alloyMd = (await firecrawlScrape('https://www.baotaigroup.com.cn/index/offer/index/catid/1.html')).markdown;
+    await sleep(2500);
+    const rodMd = (await firecrawlScrape('https://www.baotaigroup.com.cn/index/offer/index/catid/165.html')).markdown;
+    baotaiOfficial = { ...parseBaotaiOfficial(alloyMd), ...parseBaotaiOfficial(rodMd) };
+    console.log('   · Baotai official:', Object.keys(baotaiOfficial).length, 'items');
+  } catch (e) {
+    console.warn('   · Baotai official pages skipped:', e.message);
+  }
+  await sleep(2500);
+  let baotaiLv = null;
+  try {
+    const md = (await firecrawlScrape('https://www.lvdingjia.com/price/bt_lvding/')).markdown;
+    baotaiLv = parseLvdingjiaBaotai(md);
+    if (!baotaiLv) throw new Error('table not parsed');
+    console.log('   · lvdingjia Baotai:', baotaiLv.date, Object.keys(baotaiLv.items).length, 'items');
+  } catch (e) {
+    console.warn('   · lvdingjia Baotai skipped:', e.message);
+  }
+
   await sleep(2500);
   let chalcoRef = { lme: null, smmA00Usd: null };
   try {
@@ -448,10 +620,12 @@ async function main() {
       ['central', 'مرکز چین / ژونگیوان (Central China)', 'Central China'],
     ];
     for (const [key, fa, en] of chalcoAl) {
-      const v = verify('Chalco aluminium', 'CNY/t', [
+      const alSources = [
         makeSource(officialUrl, official.al[key], official.date, { via: 'Firecrawl scrape' }),
         makeSource(mirrorUrl, mirror.al[key], mirror.date, { via: 'Tavily/Firecrawl discovery + Firecrawl scrape' }),
-      ]);
+      ];
+      if (cnalChalco) alSources.push(makeSource(cnalChalcoUrl, cnalChalco.al[key], cnalChalco.date, { via: '世铝网 daily table' }));
+      const v = verify('Chalco aluminium', 'CNY/t', alSources);
       addVerifiedRow(
         {
           id: `chalco_al_${key}`,
@@ -475,10 +649,12 @@ async function main() {
       ['guangxi', 'گوانگشی', 'Guangxi'],
     ];
     for (const [key, fa, en] of chalcoAo) {
-      const v = verify('Chalco alumina', 'CNY/t', [
+      const aoSources = [
         makeSource(officialUrl, official.ao[key], official.date, { via: 'Firecrawl scrape' }),
         makeSource(mirrorUrl, mirror.ao[key], mirror.date, { via: 'Tavily/Firecrawl discovery + Firecrawl scrape' }),
-      ]);
+      ];
+      if (cnalChalco) aoSources.push(makeSource(cnalChalcoUrl, cnalChalco.ao[key], cnalChalco.date, { via: '世铝网 daily table' }));
+      const v = verify('Chalco alumina', 'CNY/t', aoSources);
       addVerifiedRow(
         {
           id: `chalco_ao_${key}`,
@@ -497,10 +673,12 @@ async function main() {
   }
 
   if (aluHongqiao && lvHongqiao) {
-    const v = verify('Hongqiao aluminium', 'CNY/t', [
+    const hqSources = [
       makeSource('https://www.aluseek.com/prices', aluHongqiao.value, aluHongqiao.date, { via: 'Firecrawl scrape' }),
       makeSource('https://www.lvdingjia.com/price/hongqiao', lvHongqiao.value, lvHongqiao.date, { via: 'Firecrawl scrape' }),
-    ]);
+    ];
+    if (cnalHongqiao) hqSources.push(makeSource(cnalHongqiaoUrl, cnalHongqiao.value, cnalHongqiao.date, { via: '世铝网 daily table' }));
+    const v = verify('Hongqiao aluminium', 'CNY/t', hqSources);
     addVerifiedRow(
       {
         id: 'hongqiao_al',
@@ -515,6 +693,51 @@ async function main() {
       },
       v,
     );
+  }
+
+  // Jiangxi Baotai Nonferrous Metals Group (江西保太有色金属集团) — official sales prices matched
+  // against independent mirrors (lvdingjia.com and cnal.com).
+  if (Object.keys(baotaiOfficial).length > 0) {
+    const baotaiDefs = [
+      { id: 'baotai_adc12', fa: 'آلیاژ آلومینیوم ADC12', en: 'Aluminium alloy ingot ADC12', off: 'ADC12', lv: 'ADC12', cnal: 'ADC12' },
+      { id: 'baotai_adc12f', fa: 'آلیاژ آلومینیوم ADC12-F', en: 'Aluminium alloy ingot ADC12-F', off: 'ADC12-F', lv: 'ADC12-F', cnal: 'ADC12-F' },
+      { id: 'baotai_alsi9cu3', fa: 'آلیاژ آلومینیوم AlSi9Cu3', en: 'Aluminium alloy ingot AlSi9Cu3', off: 'AlSi9Cu3', lv: 'AlSi9Cu', cnal: 'AlSi9Cu3' },
+      { id: 'baotai_a380', fa: 'آلیاژ آلومینیوم A380', en: 'Aluminium alloy ingot A380', off: 'A380', lv: 'A380', cnal: 'A380' },
+      { id: 'baotai_ac2b', fa: 'آلیاژ آلومینیوم AC2B', en: 'Aluminium alloy ingot AC2B', off: 'AC2B', lv: 'AC2B', cnal: 'AC2B' },
+      { id: 'baotai_diecast', fa: 'شمش آلومینیوم ریختگی (压铸铝)', en: 'Die-cast aluminium ingot (压铸铝)', off: '压铸铝', lv: '保太压铸铝锭', cnal: '压铸铝' },
+      { id: 'baotai_rod_6063_1', fa: 'میلهٔ آلومینیوم 6063 درجه یک (آهن ≤ 0.25٪)', en: '6063 aluminium rod, grade 1 (Fe ≤ 0.25%)', off: '6063一级铝棒（铁≤0.25）', cnal: '一级铝棒（铁<0.25）' },
+      { id: 'baotai_rod_6063_2', fa: 'میلهٔ آلومینیوم 6063 درجه دو (آهن 0.25–0.35٪)', en: '6063 aluminium rod, grade 2 (Fe 0.25–0.35%)', off: '6063二级铝棒（铁0.25～0.35）', cnal: '二级铝棒（铁0.25～0.35）' },
+      { id: 'baotai_rod_6061f', fa: 'میلهٔ آلومینیوم 6061-F (آهن > 0.35٪)', en: '6061-F aluminium rod (Fe > 0.35%)', off: '6061-F（铁>0.35）', cnal: '三级铝棒（铁>0.35）' },
+    ];
+    for (const d of baotaiDefs) {
+      const sources = [];
+      const off = baotaiOfficial[d.off];
+      if (off) {
+        const page = d.id.startsWith('baotai_rod') ? '165' : '1';
+        sources.push(makeSource(`https://www.baotaigroup.com.cn/index/offer/index/catid/${page}.html`, off.value, off.date, { via: 'Firecrawl scrape' }));
+      }
+      if (baotaiLv && d.lv && baotaiLv.items[d.lv]) {
+        sources.push(makeSource('https://www.lvdingjia.com/price/bt_lvding/', baotaiLv.items[d.lv].value, baotaiLv.items[d.lv].date, { via: 'Firecrawl scrape' }));
+      }
+      if (cnalBaotai && d.cnal && cnalBaotai.items[d.cnal]) {
+        sources.push(makeSource(cnalBaotaiUrl, cnalBaotai.items[d.cnal].value, cnalBaotai.items[d.cnal].date, { via: '世铝网 daily table' }));
+      }
+      const v = verify('Baotai ' + d.en, 'CNY/t', sources);
+      addVerifiedRow(
+        {
+          id: d.id,
+          category: 'company',
+          company: 'Jiangxi Baotai',
+          companyFa: 'جیانگشی بائوتای (江西保太有色金属集团)',
+          product: d.fa,
+          productEn: d.en,
+          scope: 'China ex-works (tax included)',
+          unit: 'CNY/t',
+          note: 'قیمت فروش روزانهٔ رسمی گروه بائوتای؛ با منبع مستقل (lvdingjia / cnal) تطبیق داده شد.',
+        },
+        v,
+      );
+    }
   }
 
   if (aluAlumina && smmNews) {
@@ -630,50 +853,73 @@ async function main() {
     smmA00UsdReference: chalcoRef.smmA00Usd,
   };
 
+  const chalcoSrc = { name: 'China Aluminum Corporation (Chalco) — official daily quote', url: 'https://www.chalco.com/cpyfw/cpbj/' };
+  const hongqiaoSrc = { name: '世铝网 (cnal.com) — China Hongqiao daily price', url: 'https://market.cnal.com/hongqiao/' };
+  const baotaiSrc = { name: '江西保太有色金属集团 — official sales prices', url: 'https://www.baotaigroup.com.cn/index/offer/index/catid/1.html' };
+  const eastHopeSrc = { name: '东方希望电子销售系统 — official product price list', url: 'https://dzxs.easthope.cn/product?cateid=20' };
+  const ppiSrc = { name: '生意社 (100ppi.com) — aluminium producer price quotes', url: 'https://al.100ppi.com/price/' };
+  const chalcoSubNote = 'قیمت منطقه‌ای این شرکت در لیست روزانهٔ رسمی چالکو منتشر می‌شود؛ عدد مجزا با دو منبع معتبر پیدا نشد.';
+  const noDualNote = 'قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.';
+  const ppiNote = 'در فهرست قیمت تولیدکنندگان 生意社 (100ppi) آمده، اما قیمت هم‌روز از منبع دوم مستقل پیدا نشد؛ عددی نمایش داده نمی‌شود.';
+
   const companies = [
-    ['Chalco (Chinalco)', 'چالکو', 'verified'],
-    ['China Hongqiao / Weiqiao', 'چاینا هونگ‌چیائو / وی‌چیائو', 'verified'],
-    ['Shandong Xinfa', 'شاندونگ شین‌فا', 'unverified'],
-    ['East Hope (Sanmenxia)', 'ایست هوپ (سانمن‌شیا)', 'unverified'],
-    ['Nanshan', 'نانشان', 'unverified'],
-    ['Hangzhou Jinjiang', 'هانگژو جین‌جیانگ', 'unverified'],
-    ['Guangxi Huasheng', 'گوانگشی هوآشنگ', 'unverified'],
-    ['Wanji Xiangjiang', 'وانجی شیانگ‌جیانگ', 'unverified'],
-    ['Guizhou Guanglv', 'گوئیژو گوانگ‌لو', 'unverified'],
-    ['Henan Zhongfu', 'هنان ژونگ‌فو', 'unverified'],
-    ['Chalco Chongqing', 'چالکو چونگ‌چینگ', 'unverified'],
-    ['Chalco Guizhou Huajin', 'چالکو گوئیژو هوآجین', 'unverified'],
-    ['Chalco Guangxi Pingguo', 'چالکو گوانگشی پینگ‌گو', 'unverified'],
-    ['Chalco Shandong', 'چالکو شاندونگ', 'unverified'],
-    ['Chalco Shanxi New Material', 'چالکو شانشی نیو متریال', 'unverified'],
-    ['Chalco Shanxi Huaxing', 'چالکو شانشی هوآشینگ', 'unverified'],
-    ['Chalco Xinghua Technology', 'چالکو شینگ‌هوا تکنولوژی', 'unverified'],
-    ['Chalco Zhengzhou', 'چالکو ژنگژو', 'unverified'],
-    ['Chalco Zhongzhou', 'چالکو ژونگژو', 'unverified'],
-    ['Chalco Zunyi', 'چالکو زونیی', 'unverified'],
-    ['Guixi Huayin', 'گویی‌شی هوآیین', 'unverified'],
-    ['Jiaokou', 'جیائوکو', 'unverified'],
-    ['Kaiman', 'کایمان', 'unverified'],
-    ['Lubei', 'لوبی', 'unverified'],
-    ['Luneng Jinbei', 'لوننگ جین‌بی', 'unverified'],
-    ['Nanchuan', 'نانچوان', 'unverified'],
-    ['Pingdingshan', 'پینگ‌دینگ‌شان', 'unverified'],
-    ['Shanxi Tongde', 'شانشی تونگ‌ده', 'unverified'],
-    ['Wusheng (Pinglu)', 'ووشنگ (پینگ‌لو)', 'unverified'],
-    ['Yangquan', 'یانگ‌چوان', 'unverified'],
-    ['Yimei', 'یی‌می', 'unverified'],
-    ['Yunnan', 'یون‌نان', 'unverified'],
-    ['Zhongmei', 'ژونگ‌می', 'unverified'],
-    ['Dingtai Tuoyuan', 'دینگ‌تای توئویوان', 'unverified'],
-    ['Zhengzhou Institute', 'مؤسسه ژنگژو', 'unverified'],
-  ].map(([name, nameFa, status]) => ({
+    ['Chalco (Chinalco)', 'چالکو', 'verified', chalcoSrc, 'لیست روزانهٔ رسمی چالکو با دو منبع مستقل (i001، cnal) تطبیق داده شد.'],
+    ['China Hongqiao / Weiqiao', 'چاینا هونگ‌چیائو / وی‌چیائو', 'verified', hongqiaoSrc, 'شمش A00 روزانه با سه منبع مستقل (AluSeek، lvdingjia، cnal) تأیید شد.'],
+    ['Jiangxi Baotai', 'جیانگشی بائوتای (江西保太有色金属集团)', 'verified', baotaiSrc, 'قیمت روزانهٔ رسمی شمش آلیاژی و میلهٔ آلومینیوم با lvdingjia و cnal تطبیق داده شد.'],
+    ['Shandong Xinfa', 'شاندونگ شین‌فا', 'unverified', null, noDualNote],
+    ['East Hope (Sanmenxia)', 'ایست هوپ (سانمن‌شیا)', 'unverified', eastHopeSrc, 'سامانهٔ فروش رسمی قیمت محصول (Al99.70) دارد، اما منبع دوم مستقلِ هم‌روز پیدا نشد؛ عددی نمایش داده نمی‌شود.'],
+    ['Nanshan', 'نانشان', 'unverified', null, noDualNote],
+    ['Hangzhou Jinjiang', 'هانگژو جین‌جیانگ', 'unverified', null, noDualNote],
+    ['Guangxi Huasheng', 'گوانگشی هوآشنگ', 'unverified', null, noDualNote],
+    ['Wanji Xiangjiang', 'وانجی شیانگ‌جیانگ', 'unverified', null, noDualNote],
+    ['Henan Wanji Aluminium', 'هنان وان‌جی آلومینیوم', 'unverified', ppiSrc, ppiNote],
+    ['Yidian Group — Shanxian Hengkang', 'ای‌دیان — شان‌شیان هِن‌کانگ', 'unverified', ppiSrc, ppiNote],
+    ['Yidian Group — Henan Yugang Longquan', 'ای‌دیان — هنان یوگانگ لونگ‌چوان', 'unverified', ppiSrc, ppiNote],
+    ['Yidian Group — Luoyang Yugang Longquan', 'ای‌دیان — لوئویانگ یوگانگ لونگ‌چوان', 'unverified', ppiSrc, ppiNote],
+    ['Huanghe Xinye', 'هوانگ‌هه شین‌یه', 'unverified', ppiSrc, ppiNote],
+    ['Xinjiang Jiarun', 'شین‌جیانگ جیارون', 'unverified', ppiSrc, ppiNote],
+    ['Shaanxi Nonferrous Yulin New Materials', 'شاآنشی غیرآهنی یولین نیو متریالز', 'unverified', ppiSrc, ppiNote],
+    ['Qinghai Baihe Aluminium', 'چینگ‌های بای‌هه آلومینیوم', 'unverified', ppiSrc, ppiNote],
+    ['State Power Investment (SPIC)', 'سرمایه‌گذاری برق دولتی (SPIC)', 'unverified', null, noDualNote],
+    ['Qiya Group', 'چی‌یا گروپ', 'unverified', null, noDualNote],
+    ['Joinworld (Xinjiang Zhonghe)', 'شین‌جیانگ ژونگ‌هه', 'unverified', null, noDualNote],
+    ['Geely Baikuang', 'گیلی بای‌کوآنگ', 'unverified', null, noDualNote],
+    ['Dongxing Aluminium', 'دونگ‌شینگ آلومینیوم', 'unverified', null, noDualNote],
+    ['Qingtongxia Aluminium', 'چینگ‌تونگ‌شیا آلومینیوم', 'unverified', null, noDualNote],
+    ['Jiaozuo Wanfang', 'جیائوژو وان‌فانگ', 'unverified', null, noDualNote],
+    ['Guizhou Guanglv', 'گوئیژو گوانگ‌لو', 'unverified', null, noDualNote],
+    ['Henan Zhongfu', 'هنان ژونگ‌فو', 'unverified', null, noDualNote],
+    ['Chalco Chongqing', 'چالکو چونگ‌چینگ', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Chalco Guizhou Huajin', 'چالکو گوئیژو هوآجین', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Chalco Guangxi Pingguo', 'چالکو گوانگشی پینگ‌گو', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Chalco Shandong', 'چالکو شاندونگ', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Chalco Shanxi New Material', 'چالکو شانشی نیو متریال', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Chalco Shanxi Huaxing', 'چالکو شانشی هوآشینگ', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Chalco Xinghua Technology', 'چالکو شینگ‌هوا تکنولوژی', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Chalco Zhengzhou', 'چالکو ژنگژو', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Chalco Zhongzhou', 'چالکو ژونگژو', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Chalco Zunyi', 'چالکو زونیی', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Guixi Huayin', 'گویی‌شی هوآیین', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Jiaokou', 'جیائوکو', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Kaiman', 'کایمان', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Lubei', 'لوبی', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Luneng Jinbei', 'لوننگ جین‌بی', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Nanchuan', 'نانچوان', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Pingdingshan', 'پینگ‌دینگ‌شان', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Shanxi Tongde', 'شانشی تونگ‌ده', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Wusheng (Pinglu)', 'ووشنگ (پینگ‌لو)', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Yangquan', 'یانگ‌چوان', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Yimei', 'یی‌می', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Yunnan', 'یون‌نان', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Zhongmei', 'ژونگ‌می', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Dingtai Tuoyuan', 'دینگ‌تای توئویوان', 'unverified', chalcoSrc, chalcoSubNote],
+    ['Zhengzhou Institute', 'مؤسسه ژنگژو', 'unverified', chalcoSrc, chalcoSubNote],
+  ].map(([name, nameFa, status, source, note]) => ({
     name,
     nameFa,
     status,
-    note:
-      status === 'verified'
-        ? 'حداقل یک قیمت محصول با تأیید دو منبع معتبر ثبت شد.'
-        : 'قیمت روز عمومی از دو منبع معتبر پیدا نشد؛ عددی نمایش داده نمی‌شود.',
+    ...(source ? { source } : {}),
+    note,
   }));
 
   const indices = [

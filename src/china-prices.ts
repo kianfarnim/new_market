@@ -34,6 +34,7 @@ export interface ChinaCompanyCoverage {
   name: string;
   nameFa: string;
   status: 'verified' | 'unverified';
+  source?: { name: string; url: string };
   note: string;
 }
 

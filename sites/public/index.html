@@ -323,6 +323,8 @@ mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
 #china .cn-unk{display:inline-block;font:700 9.5px/16px var(--mono);padding:0 5px;border-radius:3px;background:var(--panel3);color:var(--muted);white-space:nowrap}
 #china .cn-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 #china .cn-chip{border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:11px;background:var(--panel2)}
+#china a.cn-chip{color:inherit;text-decoration:none}
+#china a.cn-chip:hover{border-color:var(--text)}
 #china .cn-chip.ok{border-color:#1f9d62;color:var(--strong)}
 #china details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel2)}
 #china summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--text)}
@@ -2418,9 +2420,16 @@ window.onAtlasTheme=function(th,m){$('themeMode').value=m;graphStyles();applyCam
     if (comp) {
       const cs = j.companies || [];
       const ok = cs.filter(c => c.status === 'verified'), no = cs.filter(c => c.status !== 'verified');
-      const chips = arr => arr.map(c => '<span class="cn-chip' + (c.status === 'verified' ? ' ok' : '') + '" title="' + cnEsc(c.note) + '">' + cnEsc(c.nameFa || c.name) + ' · ' + cnEsc(c.name) + '</span>').join('');
+      const chip = c => {
+        const cls = 'cn-chip' + (c.status === 'verified' ? ' ok' : '');
+        const label = cnEsc(c.nameFa || c.name) + ' · ' + cnEsc(c.name);
+        const tip = cnEsc(c.note) + (c.source ? ' — منبع: ' + cnEsc(c.source.name) : '');
+        if (c.source && c.source.url) return '<a class="' + cls + '" href="' + cnEsc(c.source.url) + '" target="_blank" rel="noopener" title="' + tip + '">' + label + '</a>';
+        return '<span class="' + cls + '" title="' + tip + '">' + label + '</span>';
+      };
+      const chips = arr => arr.map(chip).join('');
       comp.innerHTML = '<div class="cn-sub">قیمت تأییدشده: ' + ok.length + ' شرکت</div><div class="cn-list">' + chips(ok) + '</div>' +
-        '<div class="cn-sub" style="margin-top:10px">بدون قیمت تأییدشدهٔ دو‌منبعی (عددی نمایش داده نمی‌شود): ' + no.length + ' شرکت</div><div class="cn-list">' + chips(no) + '</div>';
+        '<div class="cn-sub" style="margin-top:10px">بدون قیمت تأییدشدهٔ دو‌منبعی (عددی نمایش داده نمی‌شود؛ نشان‌دار = منبع قیمت معتبر و قابل باز شدن): ' + no.length + ' شرکت</div><div class="cn-list">' + chips(no) + '</div>';
       const t = document.getElementById('cnCoverT');
       if (t) t.textContent = 'پوشش شرکت‌های چینی — ' + cs.length + ' شرکت بررسی شد (' + ok.length + ' با قیمت تأییدشده)؛ برای دیدن فهرست باز کنید';
     }
